@@ -5,7 +5,7 @@ apt-get install ntp
 ```
 
 
-**install :**
+**aktif pada start:**
 ```
 systemctl enable ntp
 ```
