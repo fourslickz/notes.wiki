@@ -26,6 +26,9 @@ server 0.us.pool.ntp.org
 server 1.us.pool.ntp.org
 server 2.us.pool.ntp.org
 server 3.us.pool.ntp.org
+
+broadcast 192.168.100.0/24
+broadcastclient
 ```
 
 **restart service ntp**
