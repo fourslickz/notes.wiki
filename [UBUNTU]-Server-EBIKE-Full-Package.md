@@ -272,3 +272,14 @@ WantedBy=multi-user.target
 ```
 systemctl enable wsgi.service
 ```
+
+***
+**OPENVPN-CLIENT**
+```
+apt-get install openvpn
+wget -O /etc/openvpn/client.conf https://ebikecloud.mitranetwork.id/vpn-conf/ebike-{location}.ovpn
+systemctl start openvpn@client
+systemctl enable openvpn@client
+systemctl status openvpn@client
+```
+***
