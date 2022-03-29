@@ -6,12 +6,7 @@ apt -y install lsb-release apt-transport-https ca-certificates
 **PHP**
 ```
 apt-get install php7.4-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,json,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
-```
-
-```
 systemctl enable php7.4-fpm
-```
-```
 systemctl start php7.4-fpm
 ```
 
@@ -19,11 +14,7 @@ systemctl start php7.4-fpm
 **NGINX**
 ```
 apt-get install nginx
-```
-```
 systemctl enable nginx
-```
-```
 systemctl start nginx
 ```
 
@@ -31,11 +22,7 @@ systemctl start nginx
 **MARIADB SERVER (MYSQL)**
 ```
 apt-get install mariadb-server
-```
-```
 systemctl enable mariadb
-```
-```
 systemctl start mariadb
 ```
 
@@ -43,8 +30,6 @@ systemctl start mariadb
 **COMPOSER**
 ```
 curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
-```
-```
 php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
 
@@ -52,7 +37,12 @@ php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 **PYTHON**
 ```
 apt-get install python3
-```
-```
 apt-get install python3-pip
+```
+
+
+**REDIS-SERVER**
+```
+apt-get install redis-server
+systemctl enable redis-server
 ```
