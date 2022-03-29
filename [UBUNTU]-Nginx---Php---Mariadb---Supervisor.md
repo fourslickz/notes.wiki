@@ -1,0 +1,32 @@
+**PHP**
+```
+apt-get install php7.4-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,json,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
+```
+
+```
+systemctl enable php7.4-fpm
+```
+```
+systemctl start php7.4-fpm
+```
+
+**NGINX**
+```
+apt-get install nginx
+```
+```
+systemctl enable nginx
+```
+```
+systemctl start nginx
+```
+**MARIADB SERVER (MYSQL)**
+```
+apt-get install mariadb-server
+```
+```
+systemctl enable mariadb
+```
+```
+systemctl start mariadb
+```
