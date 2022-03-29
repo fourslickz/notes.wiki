@@ -41,6 +41,9 @@ systemctl start redis-server
 ***
 **PHP**
 ```
+apt -y install software-properties-common
+add-apt-repository ppa:ondrej/php
+apt-get update
 apt-get install php7.4-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,json,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
 systemctl enable php7.4-fpm
 systemctl start php7.4-fpm
