@@ -1,3 +1,12 @@
+**SET PRINTER HARDWARE ID AS Printer0**
+```
+nano /etc/udev/rules.d/90-ebike.rules
+```
+**90-ebike.rules**
+```
+ACTION=="add", SUBSYSTEMS=="usb", ATTRS{idVendor}=="04b8", ATTRS{idProduct}=="0e11", SYMLINK+="printer0", MODE="0777"
+```
+***
 **UTILITIES**
 ```
 apt -y install lsb-release apt-transport-https ca-certificates 
