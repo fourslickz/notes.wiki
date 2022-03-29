@@ -1,3 +1,8 @@
+**CA-CERTICATES**
+```
+apt -y install lsb-release apt-transport-https ca-certificates 
+```
+
 **PHP**
 ```
 apt-get install php7.4-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,json,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
