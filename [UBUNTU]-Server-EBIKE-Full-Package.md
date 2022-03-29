@@ -179,6 +179,7 @@ systemctl start supervisor
 ```
 nano /etc/supervisor/conf.d/laravel-echo-server.conf
 ```
+**laravel-echo-server.conf**
 ```
 [program:echo-server]
 process_name=%(program_name)s
