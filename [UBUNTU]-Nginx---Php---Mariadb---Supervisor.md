@@ -10,6 +10,7 @@ systemctl enable php7.4-fpm
 systemctl start php7.4-fpm
 ```
 
+
 **NGINX**
 ```
 apt-get install nginx
@@ -20,6 +21,8 @@ systemctl enable nginx
 ```
 systemctl start nginx
 ```
+
+
 **MARIADB SERVER (MYSQL)**
 ```
 apt-get install mariadb-server
