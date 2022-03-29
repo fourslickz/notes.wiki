@@ -297,6 +297,7 @@ mysql -u root -p
 mysql> create database rental;
 mysql> grant all privileges on rental.* to 'rental'@'localhost' identified by 'jtp';
 mysql> flush privileges;
+mysql> exit;
 ```
 ```
 mysql -u rental -p rental < ./backupdb-ebike.sql
