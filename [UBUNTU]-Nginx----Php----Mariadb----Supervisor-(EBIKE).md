@@ -47,3 +47,12 @@ curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
 ```
 php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
+
+
+**PYTHON**
+```
+apt-get install python3
+```
+```
+apt-get install python3-pip
+```
