@@ -252,6 +252,10 @@ pip3 install gunicorn
 ```
 **SETUP PRINTER SERVICE**
 ```
+cd /opt/
+git clone https://github.com/fourslickz/ebike-app.git
+```
+```
 nano /etc/systemd/system/wsgi.service
 ```
 **wsgi.service**
@@ -263,7 +267,7 @@ After=network.target
 [Service]
 User=root
 Group=root
-WorkingDirectory=/opt/ebike-app/wsgi
+WorkingDirectory=/opt/ebike-wsgi
 ExecStart=/usr/local/bin/gunicorn --bind 0.0.0.0:8080 wsgi:app
 
 [Install]
