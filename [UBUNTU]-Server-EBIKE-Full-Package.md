@@ -6,6 +6,7 @@ nano /etc/udev/rules.d/90-ebike.rules
 ```
 ACTION=="add", SUBSYSTEMS=="usb", ATTRS{idVendor}=="04b8", ATTRS{idProduct}=="0e11", SYMLINK+="printer0", MODE="0777"
 ```
+`you have to reboot to apply this method`
 ***
 **UTILITIES**
 ```
