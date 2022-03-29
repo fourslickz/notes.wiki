@@ -253,7 +253,7 @@ pip3 install gunicorn
 **SETUP PRINTER SERVICE**
 ```
 cd /opt/
-git clone https://github.com/fourslickz/ebike-app.git
+git clone https://github.com/fourslickz/ebike-wsgi.git
 nano /opt/ebike-wsgi/server.py
 ```
 **server.py**
