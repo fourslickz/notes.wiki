@@ -45,4 +45,5 @@ apt-get install python3-pip
 ```
 apt-get install redis-server
 systemctl enable redis-server
+systemctl start redis-server
 ```
