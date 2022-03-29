@@ -40,6 +40,13 @@ apt-get install python3
 apt-get install python3-pip
 ```
 
+**FCGIWRAP**
+```
+apt-get install fcgiwrap
+systemctl enable fcgiwrap
+systemctl start fcgiwrap
+systemctl status fcgiwrap
+```
 
 **SMOKEPING**
 ```
@@ -47,6 +54,8 @@ apt-get install smokeping
 systemctl enable smokeping
 systemctl start smokeping
 ```
+
+
 
 **REDIS-SERVER**
 ```
