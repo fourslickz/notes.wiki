@@ -69,7 +69,7 @@ systemctl enable nginx
 systemctl start nginx
 ```
 ```
-nano /etc/nginx/sites/available/default.conf
+nano /etc/nginx/sites-available/default.conf
 ```
 **NGINX default.conf**
 ```
