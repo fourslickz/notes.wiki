@@ -31,6 +31,11 @@ apt-get install smokeping
 systemctl enable smokeping
 systemctl start smokeping
 ```
+** disable apache2**
+```
+systemctl stop apache2
+systemctl disable apache2
+```
 ***
 **REDIS-SERVER**
 ```
