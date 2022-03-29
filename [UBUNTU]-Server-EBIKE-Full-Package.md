@@ -153,6 +153,21 @@ server {
         }
         #------------------- end ebike-apps --------------------------------
 
+        #------------------- PHPMYADMIN ------------------------------------
+        location /pma {
+                alias /usr/share/pma;
+                index index.php;
+
+                location ~ \.php$ {
+                    try_files $uri =404;
+                    fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+                    index index.php;
+                    fastcgi_index index.php;
+                    fastcgi_param SCRIPT_FILENAME $request_filename;
+                    include fastcgi_params;
+                }
+        }
+        #------------------- PHPMYADMIN ------------------------------------
 }
 ```
 ***
