@@ -38,3 +38,12 @@ systemctl enable mariadb
 ```
 systemctl start mariadb
 ```
+
+
+**COMPOSER**
+```
+curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
+```
+```
+php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+```
