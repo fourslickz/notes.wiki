@@ -13,6 +13,13 @@ systemctl enable php7.4-fpm
 systemctl start php7.4-fpm
 ```
 
+**PHPMYADMIN**
+```
+cd /usr/local/src
+wget https://files.phpmyadmin.net/phpMyAdmin/5.1.3/phpMyAdmin-5.1.3-english.tar.gz
+tar zxvf phpMyAdmin-5.1.3-english.tar.gz
+cp -r phpMyAdmin-5.1.3-english /usr/share/pma
+```
 
 **NGINX**
 ```
@@ -57,6 +64,8 @@ apt-get install smokeping
 systemctl enable smokeping
 systemctl start smokeping
 ```
+
+
 
 
 
