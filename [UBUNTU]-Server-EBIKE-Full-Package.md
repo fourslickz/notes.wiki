@@ -1,6 +1,9 @@
 **CA-CERTICATES**
 ```
 apt -y install lsb-release apt-transport-https ca-certificates 
+apt -y install net-tools
+apt -y install wget
+apt -y install curl
 ```
 
 **PHP**
