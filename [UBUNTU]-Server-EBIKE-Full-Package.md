@@ -199,12 +199,12 @@ nano /etc/supervisor/conf.d/sensor-listener.conf
 ```
 [program:sensor-listener]
 process_name=%(program_name)s
-command=/usr/bin/python3 /var/www/html/ebike/py/server.py
+command=/usr/bin/python3 /opt/ebike-app/socket_server/server.py
 autostart=true
 autorestart=true
 stopasgroup=true
 killasgroup=true
 user=root
 redirect_stderr=true
-stdout_logfile=/root/listener.log
+stdout_logfile=/var/log/sensor-listener.log
 ```
