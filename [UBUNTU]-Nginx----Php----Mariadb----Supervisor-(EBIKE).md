@@ -34,7 +34,7 @@ php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
 
 
-**PYTHON**
+**PYTHON-3**
 ```
 apt-get install python3
 apt-get install python3-pip
