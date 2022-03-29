@@ -41,6 +41,13 @@ apt-get install python3-pip
 ```
 
 
+**SMOKEPING**
+```
+apt-get install smokeping
+systemctl enable smokeping
+systemctl start smokeping
+```
+
 **REDIS-SERVER**
 ```
 apt-get install redis-server
