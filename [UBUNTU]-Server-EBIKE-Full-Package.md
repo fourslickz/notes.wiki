@@ -192,3 +192,19 @@ user=rr
 redirect_stderr=true
 stdout_logfile=/opt/ebike-app/storage/logs/echoserver.log
 ```
+```
+nano /etc/supervisor/conf.d/sensor-listener.conf
+```
+**sensor-listener.conf**
+```
+[program:sensor-listener]
+process_name=%(program_name)s
+command=/usr/bin/python3 /var/www/html/ebike/py/server.py
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=root
+redirect_stderr=true
+stdout_logfile=/root/listener.log
+```
