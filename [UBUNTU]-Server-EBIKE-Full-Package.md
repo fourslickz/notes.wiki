@@ -283,3 +283,21 @@ systemctl enable openvpn@client
 systemctl status openvpn@client
 ```
 ***
+**EXPORT DATABASE**
+```
+mysqldump -u rental -p rental > ./backupdb-ebike.sql
+```
+**IMPORT DATABASE**
+```
+mysql -u rental -p rental < ./backupdb-ebike.sql
+```
+
+***
+**CLONE REPO EBIKE-APP**
+```
+cd /opt/
+git clone https://github.com/fourslickz/ebike-app.git
+cd /opt/ebike-app/
+bash deploy.sh
+```
+***
