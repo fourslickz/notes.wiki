@@ -176,3 +176,18 @@ apt-get install supervisor
 systemctl enable supervisor
 systemctl start supervisor
 ```
+```
+nano /etc/supervisor/conf.d/laravel-echo-server.conf
+```
+```
+[program:echo-server]
+process_name=%(program_name)s
+command=/usr/bin/laravel-echo-server start --dir=/opt/ebike-app
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+user=rr
+redirect_stderr=true
+stdout_logfile=/opt/ebike-app/storage/logs/echoserver.log
+```
