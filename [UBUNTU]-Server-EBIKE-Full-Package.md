@@ -284,16 +284,19 @@ systemctl status openvpn@client
 ```
 ***
 **EXPORT DATABASE**
+
 ```
 mysqldump -u rental -p rental > ./backupdb-ebike.sql
 ```
 **IMPORT DATABASE**
+`for old server use only`
 ```
 mysql -u rental -p rental < ./backupdb-ebike.sql
 ```
 
 ***
 **CLONE REPO EBIKE-APP**
+`for new server use only`
 ```
 cd /opt/
 git clone https://github.com/fourslickz/ebike-app.git
