@@ -5,14 +5,14 @@ apt -y install net-tools
 apt -y install wget
 apt -y install curl
 ```
-
+***
 **PHP**
 ```
 apt-get install php7.4-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,json,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
 systemctl enable php7.4-fpm
 systemctl start php7.4-fpm
 ```
-
+***
 **PHPMYADMIN**
 ```
 cd /usr/local/src
@@ -20,36 +20,125 @@ wget https://files.phpmyadmin.net/phpMyAdmin/5.1.3/phpMyAdmin-5.1.3-english.tar.
 tar zxvf phpMyAdmin-5.1.3-english.tar.gz
 cp -r phpMyAdmin-5.1.3-english /usr/share/pma
 ```
-
+***
 **NGINX**
 ```
 apt-get install nginx
 systemctl enable nginx
 systemctl start nginx
 ```
+**NGINX default.conf**
+```
+server {
+        # Default Port
+        listen 80 default_server;
+        listen [::]:80 default_server;
+
+        root /var/www/html;
+
+        # Add index.php to the list if you are using PHP
+        index index.html index.php;
+
+        server_name _;
+
+        location / {
+                # First attempt to serve request as file, then
+                # as directory, then fall back to displaying a 404.
+                try_files $uri $uri/ =404;
+        }
+
+        # pass PHP scripts to FastCGI server
+        #
+        location ~ \.php$ {
+                include snippets/fastcgi-php.conf;
+                fastcgi_pass unix:/var/run/php/php7.4-fpm.sock;
+        }
+
+        # deny access to .htaccess files, if Apache's document root
+        # concurs with nginx's one
+        #
+        #location ~ /\.ht {
+        #       deny all;
+        #}
 
 
+        location = /smokeping/smokeping.fcgi.dist {
+                fastcgi_intercept_errors on;
+
+                fastcgi_param   SCRIPT_FILENAME         /usr/lib/cgi-bin/smokeping.cgi;
+                fastcgi_param   QUERY_STRING            $query_string;
+                fastcgi_param   REQUEST_METHOD          $request_method;
+                fastcgi_param   CONTENT_TYPE            $content_type;
+                fastcgi_param   CONTENT_LENGTH          $content_length;
+                fastcgi_param   REQUEST_URI             $request_uri;
+                fastcgi_param   DOCUMENT_URI            $document_uri;
+                fastcgi_param   DOCUMENT_ROOT           $document_root;
+                fastcgi_param   SERVER_PROTOCOL         $server_protocol;
+                fastcgi_param   GATEWAY_INTERFACE       CGI/1.1;
+                fastcgi_param   SERVER_SOFTWARE         nginx/$nginx_version;
+                fastcgi_param   REMOTE_ADDR             $remote_addr;
+                fastcgi_param   REMOTE_PORT             $remote_port;
+                fastcgi_param   SERVER_ADDR             $server_addr;
+                fastcgi_param   SERVER_PORT             $server_port;
+                fastcgi_param   SERVER_NAME             $server_name;
+                fastcgi_param   HTTPS                   $https if_not_empty;
+
+                fastcgi_pass unix:/var/run/fcgiwrap.socket;
+        }
+
+        location /smokeping {
+                alias /usr/share/smokeping/www/;
+                index smokeping.fcgi.dist;
+                gzip off;
+        }
+
+        # LARAVEL APP
+        #------------------- ebike-apps --------------------------------
+        location /apps {
+
+                alias /opt/ebike-app/public;
+                try_files $uri $uri/ @apps;
+                satisfy any;
+                allow all;
+                index index.php;
+
+                location ~ \.php$ {
+                    try_files $uri =404;
+                    fastcgi_pass unix:/run/php/php7.3-fpm.sock;
+                    index index.php;
+                    fastcgi_index index.php;
+                    fastcgi_param SCRIPT_FILENAME $request_filename;
+                    include fastcgi_params;
+                }
+        }
+
+        location @apps {
+            rewrite /apps/(.*)$ /apps/index.php?/$1 last;
+        }
+        #------------------- end ebike-apps --------------------------------
+
+}
+```
+***
 **MARIADB SERVER (MYSQL)**
 ```
 apt-get install mariadb-server
 systemctl enable mariadb
 systemctl start mariadb
 ```
-
-
+***
 **COMPOSER**
 ```
 curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
 php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
-
-
+***
 **PYTHON-3**
 ```
 apt-get install python3
 apt-get install python3-pip
 ```
-
+***
 **FCGIWRAP**
 ```
 apt-get install fcgiwrap
@@ -57,18 +146,14 @@ systemctl enable fcgiwrap
 systemctl start fcgiwrap
 systemctl status fcgiwrap
 ```
-
+***
 **SMOKEPING**
 ```
 apt-get install smokeping
 systemctl enable smokeping
 systemctl start smokeping
 ```
-
-
-
-
-
+***
 **REDIS-SERVER**
 ```
 apt-get install redis-server
