@@ -291,6 +291,14 @@ mysqldump -u rental -p rental > ./backupdb-ebike.sql
 **IMPORT DATABASE**
 `for old server use only`
 ```
+mysql -u root -p
+```
+```
+mysql> create database rental;
+mysql> grant all privileges on rental.* to 'rental'@'localhost' identified by 'jtp';
+mysql> flush privileges;
+```
+```
 mysql -u rental -p rental < ./backupdb-ebike.sql
 ```
 
