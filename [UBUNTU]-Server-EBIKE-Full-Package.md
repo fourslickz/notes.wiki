@@ -254,6 +254,19 @@ pip3 install gunicorn
 ```
 cd /opt/
 git clone https://github.com/fourslickz/ebike-app.git
+nano /opt/ebike-wsgi/server.py
+```
+**server.py**
+`change brand, title, and callcenter`
+```
+    printer_device = '/dev/printer0'
+    liner = '----------------------------------------\n'
+    brand = 'EBIKE'
+    title = 'Eco Green Park'
+    location = 'Jl. Raya Pandan Rejo No.91, Bumiaji, Kota Batu\n'
+    thanks = 'Terima kasih atas kunjungan Anda\n'
+    callCenter = 'Nomor HP : 0812-1697-2306\n'
+    cut = 'E0'
 ```
 ```
 nano /etc/systemd/system/wsgi.service
