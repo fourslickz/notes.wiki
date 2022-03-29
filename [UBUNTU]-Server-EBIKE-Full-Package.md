@@ -7,6 +7,28 @@ apt -y install curl
 apt -y install git
 ```
 ***
+**FCGIWRAP**
+```
+apt-get install fcgiwrap
+systemctl enable fcgiwrap
+systemctl start fcgiwrap
+systemctl status fcgiwrap
+```
+***
+**SMOKEPING**
+```
+apt-get install smokeping
+systemctl enable smokeping
+systemctl start smokeping
+```
+***
+**REDIS-SERVER**
+```
+apt-get install redis-server
+systemctl enable redis-server
+systemctl start redis-server
+```
+***
 **PHP**
 ```
 apt-get install php7.4-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,json,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
@@ -105,7 +127,7 @@ server {
 
                 location ~ \.php$ {
                     try_files $uri =404;
-                    fastcgi_pass unix:/run/php/php7.3-fpm.sock;
+                    fastcgi_pass unix:/run/php/php7.4-fpm.sock;
                     index index.php;
                     fastcgi_index index.php;
                     fastcgi_param SCRIPT_FILENAME $request_filename;
@@ -140,24 +162,3 @@ apt-get install python3
 apt-get install python3-pip
 ```
 ***
-**FCGIWRAP**
-```
-apt-get install fcgiwrap
-systemctl enable fcgiwrap
-systemctl start fcgiwrap
-systemctl status fcgiwrap
-```
-***
-**SMOKEPING**
-```
-apt-get install smokeping
-systemctl enable smokeping
-systemctl start smokeping
-```
-***
-**REDIS-SERVER**
-```
-apt-get install redis-server
-systemctl enable redis-server
-systemctl start redis-server
-```
