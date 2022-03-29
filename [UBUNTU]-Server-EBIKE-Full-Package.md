@@ -208,3 +208,31 @@ user=root
 redirect_stderr=true
 stdout_logfile=/var/log/sensor-listener.log
 ```
+
+***
+**GUNICORN**
+```
+pip3 install gunicorn
+```
+**SETUP PRINTER SERVICE**
+```
+nano /etc/systemd/system/wsgi.service
+```
+**wsgi.service**
+```
+[Unit]
+Description=Gunicorn instance to serve myproject
+After=network.target
+
+[Service]
+User=root
+Group=root
+WorkingDirectory=/opt/ebike-app/wsgi
+ExecStart=/usr/local/bin/gunicorn --bind 0.0.0.0:8080 wsgi:app
+
+[Install]
+WantedBy=multi-user.target
+```
+```
+systemctl enable wsgi.service
+```
