@@ -162,3 +162,17 @@ apt-get install python3
 apt-get install python3-pip
 ```
 ***
+**NODEJS**
+```
+curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
+bash nodesource_setup.sh
+apt-get install -y nodejs
+apt-get install -y build-essential
+```
+***
+**SUPERVISOR**
+```
+apt-get install supervisor
+systemctl enable supervisor
+systemctl start supervisor
+```
