@@ -337,6 +337,18 @@ git clone https://github.com/fourslickz/ebike-app.git
 cd /opt/ebike-app/
 bash deploy.sh
 ```
+```
+nano .env
+```
+`change LOCATION, LOCATION and CALL_CENTER`
+```
+LOCATION=jtp2
+LOCATION_TITLE="Eco Green Park"
+CALL_CENTER="0812-1697-2306"
+```
+```
+php artisan config:clear
+```
 ***
 **CRONJOB**
 ```
