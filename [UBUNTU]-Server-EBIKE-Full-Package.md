@@ -338,3 +338,12 @@ cd /opt/ebike-app/
 bash deploy.sh
 ```
 ***
+**CRONJOB**
+```
+crontab -e
+```
+```
+* * * * * /usr/bin/php /opt/ebike-app/artisan ebike:update
+* * * * * /usr/bin/php /opt/ebike-app/artisan logebike:update
+* * * * * /usr/bin/php /opt/ebike-app/artisan pendapatan:upload
+```
