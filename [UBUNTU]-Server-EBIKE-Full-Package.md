@@ -232,6 +232,10 @@ user=root
 redirect_stderr=true
 stdout_logfile=/opt/ebike-app/storage/logs/echoserver.log
 ```
+**SOCKET-SERVER FOR RFID READER**
+```
+cp /opt/ebike-app/socket_server/server-{location}.py /opt/ebike-app/server.py
+```
 ```
 nano /etc/supervisor/conf.d/sensor-listener.conf
 ```
