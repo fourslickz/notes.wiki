@@ -205,6 +205,10 @@ bash nodesource_setup.sh
 apt-get install -y nodejs
 apt-get install -y build-essential
 ```
+**LARAVEL-ECHO-SERVER**
+```
+npm install -g laravel-echo-server
+```
 ***
 **SUPERVISOR**
 ```
@@ -224,7 +228,7 @@ autostart=true
 autorestart=true
 stopasgroup=true
 killasgroup=true
-user=rr
+user=root
 redirect_stderr=true
 stdout_logfile=/opt/ebike-app/storage/logs/echoserver.log
 ```
