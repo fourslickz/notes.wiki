@@ -196,6 +196,10 @@ php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
 apt-get install python3
 apt-get install python3-pip
+pip3 install pyserial
+pip3 install escpos
+pip3 install flask
+pip3 install flask_cors
 ```
 ***
 **NODEJS**
