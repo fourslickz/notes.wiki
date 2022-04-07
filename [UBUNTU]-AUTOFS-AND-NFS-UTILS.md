@@ -51,6 +51,14 @@ autofs.master
 ```
 auto.nfs
 ```
-images  192.168.10.106:/opt/images
+gate-6  192.168.10.106:/opt/images
 ```
 ***
+
+***
+
+***DEBUGGING***
+use on main server only
+```
+mount -t nfs 192.168.10.106:/opt/images /media/nfs/gate-6
+```
