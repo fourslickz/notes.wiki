@@ -1,10 +1,11 @@
 **SERVER**
 ```
 apt-get install nfs-utils
-nano /etc/export
+nano /etc/exports
 ```
 exports
 ```
+/opt/images        192.168.10.1(rw,sync,no_subtree_check)
 ```
 
 ***
