@@ -1,6 +1,7 @@
 **SERVER**
 ```
 apt-get install nfs-utils
+apt-get install nfs-kernel-server #ubuntu 20.04
 nano /etc/exports
 ```
 exports
