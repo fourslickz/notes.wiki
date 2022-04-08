@@ -47,7 +47,7 @@ autofs.master
 #
 #+auto.master
 
-/opt/nfs /etc/auto.nfs --ghost
+/opt/nfs /etc/auto.nfs --timeout=180
 
 ```
 auto.nfs
@@ -61,5 +61,5 @@ gate-6  192.168.10.106:/opt/nfs
 ***DEBUGGING***
 use on main server only
 ```
-mount -t nfs 192.168.10.106:/opt/nfs /opt/nfs/gate-6
+gate-6  -fstype=nfs,rw,soft,intr  192.168.10.106:/opt/nfs
 ```
