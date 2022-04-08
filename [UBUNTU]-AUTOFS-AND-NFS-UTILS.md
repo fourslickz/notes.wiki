@@ -5,7 +5,7 @@ nano /etc/exports
 ```
 exports
 ```
-/opt/images        192.168.10.1(rw,sync,no_subtree_check)
+/opt/nfs        192.168.10.1(rw,sync,no_subtree_check)
 ```
 
 ***
@@ -46,12 +46,12 @@ autofs.master
 #
 #+auto.master
 
-/media/nfs /etc/auto.nfs --ghost
+/opt/nfs /etc/auto.nfs --ghost
 
 ```
 auto.nfs
 ```
-gate-6  192.168.10.106:/opt/images
+gate-6  192.168.10.106:/opt/nfs
 ```
 ***
 
@@ -60,5 +60,5 @@ gate-6  192.168.10.106:/opt/images
 ***DEBUGGING***
 use on main server only
 ```
-mount -t nfs 192.168.10.106:/opt/images /media/nfs/gate-6
+mount -t nfs 192.168.10.106:/opt/nfs /opt/nfs/gate-6
 ```
