@@ -1,7 +1,11 @@
 **SERVER**
 ```
-apt-get install nfs-utils
+apt-get install nfs-utils         #ubuntu 18.04
 apt-get install nfs-kernel-server #ubuntu 20.04
+mkdir -p /opt/nfs/in
+mkdir -p /opt/nfs/out
+chown -R nobody:nogroup /opt/nfs
+chmod -R 777 /opt/nfs
 nano /etc/exports
 ```
 exports
@@ -52,7 +56,7 @@ autofs.master
 ```
 auto.nfs
 ```
-gate-6  192.168.10.106:/opt/nfs
+gate-6  -fstype=nfs,rw,soft,intr  192.168.10.106:/opt/nfs
 ```
 ***
 
@@ -61,5 +65,5 @@ gate-6  192.168.10.106:/opt/nfs
 ***DEBUGGING***
 use on main server only
 ```
-gate-6  -fstype=nfs,rw,soft,intr  192.168.10.106:/opt/nfs
+mount -t nfs /opt/nfs/gate-6  192.168.10.106:/opt/nfs
 ```
