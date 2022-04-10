@@ -6,7 +6,11 @@ fs.writeFile('log.txt', 'Hello Node', function (err) {
   console.log('It\'s saved!');
 }); 
 ```
+
+***
+
 **APPEND**
+
 Asynchronously:
 ```
 const fs = require('fs');
