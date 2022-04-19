@@ -7,6 +7,7 @@ php artisan make:middleware PreventBackHistory
 ***
 
 **Middleware Configuration**
+`app/Http/Middleware/PreventBackHistory.php`
 ```
 <?php
 
@@ -37,6 +38,7 @@ class PreventBackHistory
 ***
 
 **Register Middleware**
+`app/Http/Kernel.php`
 ```
 <?php
 
@@ -93,6 +95,7 @@ class Kernel extends HttpKernel
 ***
 
 **Use Middleware In Route**
+`routes/web.php`
 ```
 Route::get('login', [AuthController::class, 'showFormLogin'])->name('login');
 Route::post('login', [AuthController::class, 'login']);
