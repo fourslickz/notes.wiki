@@ -1,4 +1,5 @@
 **Create New Middleware**
+
 ```
 php artisan make:middleware PreventBackHistory
 ```
