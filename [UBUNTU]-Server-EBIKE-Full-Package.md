@@ -1,3 +1,8 @@
+**change user to root**
+```
+sudo su -
+```
+
 **SET PRINTER HARDWARE ID AS Printer0**
 ```
 nano /etc/udev/rules.d/90-ebike.rules
