@@ -1,4 +1,4 @@
-**change user to root**
+**CHANGE USER MODE TO root (full privileges) **
 ```
 sudo su -
 ```
