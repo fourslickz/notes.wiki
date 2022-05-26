@@ -14,5 +14,7 @@ MAIL_FROM_NAME="{name-sender}"
 
 ```
 php artisan tinker
+```
+```
 Mail::raw('Hello World!', function($msg) {$msg->to('account@gmail.com')->subject('Test Email'); });
 ```
