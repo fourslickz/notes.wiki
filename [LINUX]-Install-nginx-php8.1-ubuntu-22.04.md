@@ -25,3 +25,20 @@ tar zxvf phpMyAdmin-5.1.3-english.tar.gz
 cp -r phpMyAdmin-5.1.3-english /usr/share/pma
 ```
 
+```
+        #------------------- PHPMYADMIN ------------------------------------
+        location /pma {
+                alias /usr/share/pma;
+                index index.php;
+
+                location ~ \.php$ {
+                    try_files $uri =404;
+                    fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+                    index index.php;
+                    fastcgi_index index.php;
+                    fastcgi_param SCRIPT_FILENAME $request_filename;
+                    include fastcgi_params;
+                }
+        }
+        #------------------- PHPMYADMIN ------------------------------------
+```
