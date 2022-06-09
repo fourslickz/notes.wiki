@@ -7,6 +7,11 @@ apt-get install php8.1-{bcmath,cgi,cli,common,curl,fpm,gd,imagick,intl,mbstring,
 ```
 
 ```
+curl -sS https://getcomposer.org/installer -o /tmp/composer-setup.php
+php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
+```
+
+```
 apt-get install nginx
 systemctl enable nginx
 systemctl start nginx
