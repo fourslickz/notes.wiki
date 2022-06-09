@@ -1,3 +1,27 @@
 ```
+apt -y install lsb-release apt-transport-https ca-certificates net-tools
+```
+
+```
 apt-get install php8.1-{bcmath,cgi,cli,common,curl,fpm,gd,imagick,intl,mbstring,memcache,memcached,mysql,readline,uuid,xml,zip}
 ```
+
+```
+apt-get install nginx
+systemctl enable nginx
+systemctl start nginx
+```
+
+```
+apt-get install mariadb-server
+systemctl enable mariadb
+systemctl start mariadb
+```
+
+```
+cd /usr/local/src
+wget https://files.phpmyadmin.net/phpMyAdmin/5.1.3/phpMyAdmin-5.1.3-english.tar.gz
+tar zxvf phpMyAdmin-5.1.3-english.tar.gz
+cp -r phpMyAdmin-5.1.3-english /usr/share/pma
+```
+
