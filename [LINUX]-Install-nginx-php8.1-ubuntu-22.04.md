@@ -47,3 +47,7 @@ cp -r phpMyAdmin-5.1.3-english /usr/share/pma
         }
         #------------------- PHPMYADMIN ------------------------------------
 ```
+
+```
+apt install certbot python3-certbot-apache
+```
