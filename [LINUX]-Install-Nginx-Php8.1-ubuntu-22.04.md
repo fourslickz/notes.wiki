@@ -3,7 +3,7 @@ apt -y install lsb-release apt-transport-https ca-certificates net-tools
 ```
 
 ```
-apt-get install php8.1-{bcmath,cgi,cli,common,curl,fpm,gd,imagick,intl,mbstring,memcache,memcached,mysql,readline,uuid,xml,zip}
+apt-get install -y php8.1-{bcmath,cgi,cli,common,curl,fpm,gd,imagick,intl,mbstring,memcache,memcached,mysql,readline,uuid,xml,zip}
 ```
 
 ```
@@ -12,13 +12,13 @@ php /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
 
 ```
-apt-get install nginx
+apt-get install -y nginx
 systemctl enable nginx
 systemctl start nginx
 ```
 
 ```
-apt-get install mariadb-server
+apt-get install -y mariadb-server
 systemctl enable mariadb
 systemctl start mariadb
 ```
