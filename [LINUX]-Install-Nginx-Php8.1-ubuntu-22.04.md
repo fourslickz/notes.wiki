@@ -18,6 +18,10 @@ systemctl start nginx
 ```
 
 ```
+gpasswd -a www-data {user}
+```
+
+```
 apt-get install -y mariadb-server
 systemctl enable mariadb
 systemctl start mariadb
