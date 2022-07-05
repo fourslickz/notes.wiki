@@ -32,3 +32,9 @@ sudo bash -c "cat << EOF > /etc/security/limits.conf
 * hard msgqueue unlimited
 EOF"
 ```
+
+```
+sudo bash -c "cat << EOF > /etc/sysctl.conf
+fs.file_max=65535
+EOF"
+```
