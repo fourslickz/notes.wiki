@@ -18,7 +18,9 @@ systemctl start nginx
 ```
 
 ```
+sudo -u www-data stat /home/web
 gpasswd -a www-data {user}
+nginx -s reload
 ```
 
 ```
