@@ -39,3 +39,13 @@ add check-gateway=ping distance=1 gateway=8.8.8.8 target-scope=30 comment=INDIHO
 add check-gateway=ping distance=2 gateway=192.168.18.1 comment=BIZNET 
 add check-gateway=ping distance=1 gateway=192.168.18.1 routing-mark=route-browsing comment=route-browsing 
 ```
+***
+**SCRIPT PING**
+```
+/ system script add name="ping-check" source= \
+       :local target "10.10.2.1"
+       :local totalsent 10
+       :local success [/ping count=$totalsent $target ]
+       
+       :if ( ($success * 100 / $totalsent) > 50 ) do={ :put "good" } else={ :put "not good" }
+```
