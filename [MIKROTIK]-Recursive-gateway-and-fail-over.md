@@ -29,3 +29,12 @@ add action=mark-routing chain=prerouting comment=route-browsing dst-port=\
     80,443 in-interface=ether9-lan new-routing-mark=route-browsing \
     passthrough=no protocol=udp src-address=192.168.0.0/24
 ```
+***
+setup routing
+```
+/ip route
+add check-gateway=ping distance=1 dst-address=8.8.8.8/32 gateway=192.168.100.1
+add check-gateway=ping distance=1 gateway=8.8.8.8 target-scope=30 comment=INDIHOME 
+add check-gateway=ping distance=2 gateway=192.168.18.1 comment=BIZNET 
+add check-gateway=ping distance=1 gateway=192.168.18.1 routing-mark=route-browsing comment=route-browsing 
+```
