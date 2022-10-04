@@ -34,7 +34,7 @@ add action=mark-routing chain=prerouting comment=route-browsing dst-port=\
 **SETUP ROUTING**
 ```
 /ip route
-add check-gateway=ping distance=1 dst-address=8.8.8.8/32 gateway=192.168.100.1
+add check-gateway=ping distance=1 dst-address=8.8.8.8/32 gateway=192.168.100.1 comment=RECURSIVE
 add check-gateway=ping distance=1 gateway=8.8.8.8 target-scope=30 comment=INDIHOME 
 add check-gateway=ping distance=2 gateway=192.168.18.1 comment=BIZNET 
 add check-gateway=ping distance=1 gateway=192.168.18.1 routing-mark=route-browsing comment=route-browsing 
