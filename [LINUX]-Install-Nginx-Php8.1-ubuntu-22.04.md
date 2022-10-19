@@ -24,6 +24,15 @@ nginx -s reload
 ```
 
 ```
+systemctl edit php8.1-fpm.service
+```
+
+```
+[Service]
+ProtectHome=false
+```
+
+```
 apt-get install -y mariadb-server
 systemctl enable mariadb
 systemctl start mariadb
