@@ -28,10 +28,14 @@ apt install anydesk
 ```
 ***
 
+**logout from root user**
 ```
 logout
 ```
+***
 
+**run anydesk**
 ```
 anydesk
 ```
+***
