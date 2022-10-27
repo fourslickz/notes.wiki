@@ -20,6 +20,5 @@ pip3 install pyserial python-escpos flask flask_cors evdev requests websocket-se
 ```
 curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
 bash nodesource_setup.sh
-apt-get install -y nodejs
-apt-get install -y build-essential
+apt-get install -y nodejs build-essential
 ```
