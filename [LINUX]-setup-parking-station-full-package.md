@@ -26,6 +26,10 @@ apt-get install -y nodejs build-essential
 ***
 
 ```
+nano /etc/netplan/01-network-manager-all.yaml
+```
+
+```
 network:
   version: 2
   renderer: NetworkManager
