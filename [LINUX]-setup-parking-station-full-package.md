@@ -22,3 +22,18 @@ curl -sL https://deb.nodesource.com/setup_16.x -o nodesource_setup.sh
 bash nodesource_setup.sh
 apt-get install -y nodejs build-essential
 ```
+
+***
+
+```
+network:
+  version: 2
+  renderer: NetworkManager
+  ethernets:
+    enp2s0:
+      dhcp4: no
+      addresses: [192.168.10.106/24]
+      gateway4: 192.168.10.254
+      nameservers:
+       addresses: [1.1.1.1,8.8.8.8]
+```
