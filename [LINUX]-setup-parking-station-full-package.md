@@ -6,7 +6,7 @@ ACTION=="add", SUBSYSTEMS=="usb", ATTRS{idVendor}=="067b", ATTRS{idProduct}=="23
 ***
 
 ```
-apt -y install lsb-release apt-transport-https ca-certificates net-tools wget curl git python3-pip gunicorn supervisor
+apt -y install lsb-release apt-transport-https ca-certificates ssh net-tools wget curl git python3-pip gunicorn supervisor
 ```
 
 ***
