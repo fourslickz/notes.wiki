@@ -13,7 +13,14 @@ apt-get install -y mongodb-mongosh
 mongosh "mongodb://mongodb0.example.com:28015" --username alice --authenticationDatabase admin
 ```
 
+***
 
+**DUMP**
+```
+mongodump --forceTableScan --host yourhost --port 27017 -u yourusername -p yourpassword --db yourdb --out yourbackupdir
+```
+
+***
 
 
 ```
