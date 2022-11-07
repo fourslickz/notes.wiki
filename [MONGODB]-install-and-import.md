@@ -10,6 +10,13 @@ apt-get install -y mongodb-mongosh
 ```
 
 ```
+mongosh "mongodb://localhost:27017"
+--
+
+
+
+
+```
 sudo mongoimport --db newdb --collection restaurants --file primer-dataset.json
 ```
 
