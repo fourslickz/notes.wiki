@@ -10,8 +10,8 @@ apt-get install -y mongodb-mongosh
 ```
 
 ```
-mongosh "mongodb://localhost:27017"
---
+mongosh "mongodb://mongodb0.example.com:28015" --username alice --authenticationDatabase admin
+```
 
 
 
