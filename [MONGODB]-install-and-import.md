@@ -26,6 +26,10 @@ mongodump --forceTableScan --host yourhost --port 27017 -u yourusername -p yourp
 mongorestore -d yourdatabase ./yourbackupdir/dbdir
 ```
 
+```
+mongorestore --host yourhost --port 27017 -u yourusername -p yourpassword -d yourdatabase ./yourbackupdir/dbdir
+```
+
 ***
 
 
