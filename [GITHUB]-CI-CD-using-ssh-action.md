@@ -1,3 +1,9 @@
+FIRST THING TODO:
+* on server procedd git clone -b ['main', 'development']
+
+
+***
+
 1. github account setting add ssh-key from server production / development
 
 2. repo setting 
