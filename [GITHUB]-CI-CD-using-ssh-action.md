@@ -1,6 +1,6 @@
 FIRST THING TODO:
 * SERVER DEVELOPMENT
-  1. git clone -b development.git
+  1. git clone -b {development-branch} {github-repository}
   2. npm install
   3. npm run build
   4. pm2 start index.js --name CI-CD-NODE
