@@ -1,8 +1,13 @@
 1. github account setting add ssh-key from server production / development
+
 2. repo setting 
-   * {SSH_PRIVATE_KEY} 
-   * {SSH_USERNAME}
-   * {SSH_HOST}
+   * {SSH_PRIVATE_KEY_PRODUCTION} 
+   * {SSH_USERNAME_PRODUCTION}
+   * {SSH_HOST_PRODUCTION}
+   * {SSH_PRIVATE_KEY_DEVELOPMENT} 
+   * {SSH_USERNAME_DEVELOPMENT}
+   * {SSH_HOST_DEVELOPMENT}
+
 3. setup workflow
 ```
 name: Node.js CI/CD
