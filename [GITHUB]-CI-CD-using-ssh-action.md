@@ -1,0 +1,58 @@
+1. github account setting add ssh-key from server production / development
+2. repo setting 
+   * {SSH_PRIVATE_KEY} 
+   * {SSH_USERNAME}
+   * {SSH_HOST}
+3. setup workflow
+```
+name: Node.js CI/CD
+
+on:
+  push:
+    branches: [ "main", "development" ]
+  pull_request:
+    branches: [ "main", "development" ]
+
+jobs:
+  build:
+
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+    - name: Use Node.js 14
+      uses: actions/setup-node@v3
+      with:
+        node-version: 14.x
+        cache: 'npm'
+    - run: npm ci
+    - run: npm run build --if-present
+
+  deploy-production:
+    name: Deploy Project to Production Server
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js 14
+        uses: actions/setup-node@v3
+        with:
+          node-version: 14.x
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run build --if-present
+      - name: Deploy using ssh
+        uses: appleboy/ssh-action@master
+        with:
+          host: ${{ secrets.SSH_HOST_PRODUCTION }}
+          username: ${{ secrets.SSH_USERNAME_PRODUCTION }}
+          key: ${{ secrets.SSH_PRIVATE_KEY_PRODUCTION }}
+          port: 22
+          script_stop: true
+          script: |
+            cd ~/apps/ci-cd-node
+            git pull origin main
+            git status
+            npm install --only=prod
+            pm2 restart CI-CD-NODE
+```
