@@ -1,5 +1,10 @@
 FIRST THING TODO:
-* on server procedd git clone -b ['main', 'development']
+* SERVER DEVELOPMENT
+  1. git clone -b development.git
+  2. npm install
+  3. npm run build
+  4. pm2 start index.js --name CI-CD-NODE
+  5. pm2 save
 
 
 ***
