@@ -73,7 +73,7 @@ jobs:
         port: 22
         script_stop: true
         script: |
-          cd ~/web/fire.jtpdc.id
+          cd ~/apps/project-directory
           git pull origin main
           git status
           composer install
