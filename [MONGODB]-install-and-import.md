@@ -12,6 +12,30 @@ apt-get install -y mongodb-mongosh
 ```
 mongosh "mongodb://mongodb0.example.com:28015" --username alice --authenticationDatabase admin
 ```
+***
+**CREATE USER**
+```
+mongo
+
+use admin
+
+db.createUser(
+  {
+    user: "adminUser",
+    pwd: "katana",
+    roles: [ { role: "userAdminAnyDatabase", db: "admin" } ]
+  }
+)
+
+
+db.createUser(
+  {
+    user: "blackNinja",
+    pwd: "shuriken",
+    roles: [ { role: "readWrite", db: "ayopramuka" } ]
+  }
+)
+```
 
 ***
 
