@@ -32,7 +32,7 @@ db.createUser(
   {
     user: "blackNinja",
     pwd: "shuriken",
-    roles: [ { role: "readWrite", db: "ayopramuka" } ]
+    roles: [ { role: "readWrite", db: "dojo" } ]
   }
 )
 ```
