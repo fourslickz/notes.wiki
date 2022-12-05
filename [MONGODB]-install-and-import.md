@@ -39,6 +39,15 @@ db.createUser(
 
 ***
 
+AUTH
+```
+mongo --host localhost -u rin -p ninjazx6r --authenticationDatabase admin
+```
+
+
+***
+
+
 **DUMP**
 ```
 mongodump --forceTableScan --host yourhost --port 27017 -u yourusername -p yourpassword --db yourdb --out yourbackupdir
