@@ -41,7 +41,7 @@ db.createUser(
 
 AUTH
 ```
-mongo --host localhost -u rin -p ninjazx6r --authenticationDatabase admin
+mongo --host localhost -u blackNinja -p shuriken --authenticationDatabase admin
 ```
 
 
