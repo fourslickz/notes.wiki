@@ -37,6 +37,22 @@ db.createUser(
 )
 ```
 
+```
+use admin
+db.getUsers()
+```
+
+```
+use admin;
+db.grantRolesToUser('devA', ['readWriteAnyDatabase']);
+db.grantRolesToUser('devB', ['readWriteAnyDatabase']);
+```
+
+```
+use admin;
+db.grantRolesToUser('devB', [{ role: 'readWrite', db: 'client' }]);
+```
+
 ***
 
 AUTH
