@@ -40,7 +40,7 @@ anydesk
 ```
 ***
 
-**maintainance**
+**maintenance**
 ```
 anydesk --get-id
 anydesk 'somepassword' | anydesk --set-password
