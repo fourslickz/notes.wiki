@@ -39,3 +39,10 @@ logout
 anydesk
 ```
 ***
+
+**maintainance**
+```
+anydesk --get-id
+anydesk 'somepassword' | anydesk --set-password
+```
+***
