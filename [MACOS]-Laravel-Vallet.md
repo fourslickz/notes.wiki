@@ -15,4 +15,4 @@ valet install
 
 ```
 valet isolate php@8.0 --site=laravel9x
-``
+```
