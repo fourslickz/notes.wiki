@@ -1,8 +1,8 @@
 ```
-blkid
-fsck -y /dev/sdaXXX
+initramfs> blkid
+initramfs> fsck -y /dev/sdaXXX
 ```
 
 ```
-ctrl + alt + del
+`ctrl + alt + del`
 ```
