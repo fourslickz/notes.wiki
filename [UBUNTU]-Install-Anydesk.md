@@ -41,8 +41,14 @@ anydesk
 ***
 
 **maintenance**
+
 ```
-anydesk --get-id
-anydesk 'somepassword' | anydesk --set-password
+echo -e "ad.security.allow_logon_token=true\nad.features.unattended=true" >> ~/.anydesk/user.conf
+sudo echo [your-custom-password] | anydesk --set-password
+sudo sed -i '' -e 's/#  AutomaticLogin/AutomaticLogin/g' -e 's/#WaylandEnable/WaylandEnable/g' /etc/gdm3/custom.conf
+sudo reboot
+anydesk --get-status.
+anydesk --get-id.
+
 ```
 ***
