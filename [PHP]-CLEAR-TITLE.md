@@ -3,26 +3,31 @@
 
 namespace App\Helpers;
 
+use Illuminate\Support\Str;
+
 class ParseHelper {
-    public static function name($name, $greedy=false)
+    public static function name($name)
     {
-        return self::clearTitle('', '. ', $name) ?? self::clearTitle('. ', ', ', $name);
+        $clearedName = Str::contains($name, [',', '.']) ? self::clearName($name) : $name;
+
+        return $clearedName;
     }
 
-    private static function clearTitle($firstMatch, $lastMatch, $name, $greedy=false)
+    private static function clearName($name)
     {
+        $clearName;
+        $split = preg_split('/\.|\,/', $name);
 
-        $start = preg_quote($firstMatch, '/');
-        $end   = preg_quote($lastMatch, '/');
-     
-        $format = '/(%s)(.*';
-        if (!$greedy) $format .= '?';
-        $format .= ')(%s)/';
-     
-        $pattern = sprintf($format, $start, $end);
-        preg_match($pattern, $name, $matches);
+        $collection = collect($split);
+        $filter = $collection->each(function($value) use (&$clearName) {
+            if(strlen($value) >= 4){
+                $clearName = $value;
+            }
+        });
 
-        return $matches[2] ?? null;
+        $cleared = trim(preg_replace('/\s+/', ' ', $clearName));
+
+        return $cleared;
     }
 }
 ```
