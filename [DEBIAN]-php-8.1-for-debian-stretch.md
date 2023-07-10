@@ -12,7 +12,7 @@ in the following file
 Then added the repository key
 
 ```
-wget -qO - https://debian.octopuce.fr/sury-php/apt.gpg | sudo apt-key add -
+wget -qO - https://debian.octopuce.fr/sury-php/apt.gpg | apt-key add -
 apt update
 apt install php8.1
 ```
