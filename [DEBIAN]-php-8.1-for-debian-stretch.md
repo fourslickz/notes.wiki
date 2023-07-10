@@ -14,5 +14,5 @@ Then added the repository key
 ```
 wget -qO - https://debian.octopuce.fr/sury-php/apt.gpg | apt-key add -
 apt update
-apt install php8.1
+apt install php8.1-{bcmath,bz2,cgi,cli,common,curl,fpm,gd,gmp,imagick,intl,mbstring,mcrypt,memcache,memcached,mysql,readline,soap,uuid,xml,zip}
 ```
