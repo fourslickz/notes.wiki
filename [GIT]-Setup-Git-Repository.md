@@ -32,4 +32,5 @@ NOTE:
 - Repo URL for your repository
 ```
 git remote add [remote-name] ssh://[user]@[site]/~/web/live/project-name.git
+git remote add [remote-name] ssh://[user]@[site]:2222/~/web/live/project-name.git
 ```
