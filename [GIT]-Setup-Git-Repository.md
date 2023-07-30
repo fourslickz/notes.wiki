@@ -1,7 +1,7 @@
 ```
 cd web/live
-mkdir .gitrepo
-cd .gitrepo/
+mkdir project.git
+cd project.git/
 git init --bare
 cd hooks/
 touch post-receive
@@ -23,7 +23,7 @@ GIT_WORK_TREE=../ git checkout -f [branch]
 #!/bin/sh
 while read oldrev newrev refdo
     branch=´echo $ref | cut -d/ -f3´
-GIT_WORK_TREE=../ git checkout -f $branch
+GIT_WORK_TREE=/opt/project git checkout -f $branch
 done.
 ```
 
@@ -31,5 +31,5 @@ done.
 NOTE:
 - Repo URL for your repository
 ```
-git remote add [remote-name] ssh://[user]@[site]/~/web/live/.gitrepo
+git remote add [remote-name] ssh://[user]@[site]/~/web/live/project.git
 ```
