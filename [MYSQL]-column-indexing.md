@@ -1,3 +1,8 @@
+**SHOW INDEXING**
+```
+SHOW INDEXES FROM table_name;
+```
+***
 **Add Btree Index**
 ```
 create index table_name_column_name on table_name(column_name);
