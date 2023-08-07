@@ -1,5 +1,4 @@
 ```
-yum install php-{imagick}
 yum install ImageMagick ImageMagick-devel
 yum install gcc make automake php-pear php-devel
 pecl install imagick
