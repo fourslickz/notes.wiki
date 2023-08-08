@@ -1,27 +1,31 @@
+**setup java default package**
 ```
 yum install java
-```
-
-```
 java -version
-```
-
-```
 yum install java-devel
 ```
 
+***
+
+**setup java version 20.x.x**
 ```
 wget https://download.oracle.com/java/20/latest/jdk-20_linux-x64_bin.rpm
 yum -y install jdk-20_linux-x64_bin.rpm 
 java --version
 ```
 
+***
+
+**setup maven version 3.9.2**
 ```
 cd /usr/local/src
 wget https://archive.apache.org/dist/maven/maven-3/3.9.2/binaries/apache-maven-3.9.2-bin.tar.gz
 tar xf apache-maven-3.9.2-bin.tar.gz -C /usr/lib
 ```
 
+***
+
+**configure profile**
 ```
 nano /etc/profile
 ```
@@ -44,6 +48,9 @@ export PATH
 env | grep M2
 ```
 
+***
+
+**check maven version**
 ```
 mvn -version
 ```
