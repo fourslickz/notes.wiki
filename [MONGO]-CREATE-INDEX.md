@@ -1,3 +1,7 @@
 ```
-db.user.createIndex({"key": 1})
+db.bike.createIndex({"brand": 1})
+```
+
+```
+db.bike.getIndexes() 
 ```
