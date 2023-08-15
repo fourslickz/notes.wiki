@@ -6,8 +6,19 @@ http {
     #...
 }
 ```
-php.ini
+
+***
+
+/etc/php7.4/fpm/php.ini | /etc/php.ini
+```
+max_execution_time = 300
+```
+
+***
+
+/etc/php-fpm.d/www.conf 
 
 ```
-request_terminate_timeout = 300
+request_terminate_timeout = 300 #default off
 ```
+
