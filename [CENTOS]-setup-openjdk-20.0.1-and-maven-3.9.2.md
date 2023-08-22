@@ -41,6 +41,10 @@ export M2 MAVEN_OPTS
 
 PATH=$M2:$PATH
 export PATH
+
+#### JAVA ####
+export JAVA_HOME="/usr/lib/jvm/jdk-20-oracle-x64"
+export PATH=$JAVA_HOME/bin:$PATH
 ```
 
 ```
