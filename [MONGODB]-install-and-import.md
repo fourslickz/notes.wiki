@@ -42,7 +42,7 @@ db.createUser(
   {
     user: "greenNinja",
     pwd: "shuriken",
-    roles: [ { role: "readWrite", db: "ayopramuka" } ],
+    roles: [ { role: "readWrite", db: "arts" } ],
     mechanisms:[  
      "SCRAM-SHA-1"
     ]
