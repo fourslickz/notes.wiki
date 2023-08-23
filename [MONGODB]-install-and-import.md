@@ -38,6 +38,8 @@ db.createUser(
 ```
 
 ```
+use arts
+
 db.createUser(
   {
     user: "greenNinja",
