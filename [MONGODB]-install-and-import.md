@@ -38,6 +38,19 @@ db.createUser(
 ```
 
 ```
+db.createUser(
+  {
+    user: "greenNinja",
+    pwd: "shuriken",
+    roles: [ { role: "readWrite", db: "ayopramuka" } ],
+    mechanisms:[  
+     "SCRAM-SHA-1"
+    ]
+  }
+)
+```
+
+```
 use admin
 db.getUsers()
 ```
