@@ -54,6 +54,7 @@ db.createUser(
 
 ```
 use admin
+
 db.getUsers()
 ```
 
