@@ -15,5 +15,13 @@ apt install docker-ce docker-ce-cli containerd.io docker-compose
 ```
 
 ```
+docker rm $(docker ps -a -f status=exited -f status=created -q)
+```
+
+```
+docker rmi $(docker images -q)
+```
+
+```
 apt-get install pass gnupg2
 ```
