@@ -60,3 +60,81 @@ sudo make modules
 sudo mkdir /etc/nginx/modules
 sudo cp objs/ngx_http_modsecurity_module.so /etc/nginx/modules
 ```
+
+```
+user www-data;
+worker_processes auto;
+pid /run/nginx.pid;
+include /etc/nginx/modules-enabled/*.conf;
+load_module /etc/nginx/modules/ngx_http_modsecurity_module.so;  // ModSec
+```
+
+```
+sudo rm -rf /usr/share/modsecurity-crs
+sudo git clone https://github.com/coreruleset/coreruleset /usr/local/modsecurity-crs
+```
+
+```
+sudo mv /usr/local/modsecurity-crs/crs-setup.conf.example /usr/local/modsecurity-crs/crs-setup.conf
+```
+
+```
+sudo mv /usr/local/modsecurity-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf.example /usr/local/modsecurity-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf
+```
+
+```
+sudo mkdir -p /etc/nginx/modsec
+```
+
+```
+sudo cp /opt/ModSecurity/unicode.mapping /etc/nginx/modsec
+```
+
+```
+sudo cp /opt/ModSecurity/modsecurity.conf-recommended /etc/nginx/modsec/modsecurity.conf
+```
+
+```
+/etc/nginx/modsec/main.conf
+
+Include /etc/nginx/modsec/modsecurity.conf
+Include /usr/local/modsecurity-crs/crs-setup.conf
+Include /usr/local/modsecurity-crs/rules/*.conf
+```
+
+```
+modsecurity on;
+modsecurity_rules_file /etc/nginx/modsec/main.conf;
+```
+
+```
+server {
+        listen 80 default_server;
+        listen [::]:80 default_server;
+
+        server_name dikanetwork.web.id;
+        root /var/www/html;
+
+        modsecurity on;
+        modsecurity_rules_file /etc/nginx/modsec/main.conf;
+
+        index index.html index.htm index.nginx-debian.html;
+
+        location / {
+                try_files $uri $uri/ =404;
+        }
+}
+```
+
+```
+sudo systemctl restart nginx
+```
+
+```
+http://(server-ip)/index.html?exec=/bin/bash
+```
+
+```
+http://(server-ip)/?q=1" or "1"="1"%27
+```
+
