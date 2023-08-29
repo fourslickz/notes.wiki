@@ -112,7 +112,7 @@ server {
         listen 80 default_server;
         listen [::]:80 default_server;
 
-        server_name dikanetwork.web.id;
+        server_name devops.id;
         root /var/www/html;
 
         modsecurity on;
