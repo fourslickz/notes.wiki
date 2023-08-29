@@ -1,4 +1,32 @@
 ```
+mkdir ms-pdf.git
+```
+```
+cd ms-pdf.git
+```
+```
+git init --bare
+```
+```
+cd hooks
+```
+```
+touch post-receive
+```
+```
+chmod +x post-receive 
+```
+```
+nano post-receive 
+```
+```
+sudo mkdir /var/www/html/qa/ms-pdf
+```
+```
+sudo chown -R pramuka:pramuka /var/www/html/qa/ms-pdf
+```
+
+```
 ./mvnw clean package
 ```
 
