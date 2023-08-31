@@ -141,7 +141,8 @@ mv /usr/local/modsecurity-crs/crs-setup.conf.example /usr/local/modsecurity-crs/
 ***
 
 ```
-$ curl localhost?testparam=test
+curl -D - http://localhost/foo?testparam=thisisatestofmodsecurity
+curl localhost?testparam=test
 <html>
 <head><title>403 Forbidden</title></head>
 <body bgcolor="white">
