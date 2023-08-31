@@ -1,9 +1,12 @@
+```
 yum install libxslt-devel gd gd-devel perl-ExtUtils-Embed gperftools-devel
+```
 
+***
 
 
 [ModSecurity]
---------------------------------------------------------------------------------------------------------------------- 
+```
 git clone --depth 1 -b v3/master --single-branch https://github.com/SpiderLabs/ModSecurity
 cd ModSecurity
 git submodule init
@@ -13,14 +16,21 @@ git submodule update
 make
 make install
 cd ..
+```
+
+***
 
 [ModSecurity-nginx]
----------------------------------------------------------------------------------------------------------------------
+```
 git clone --depth 1 https://github.com/SpiderLabs/ModSecurity-nginx
+```
 
 [Nginx]
+```
 wget https://nginx.org/download/nginx-1.20.1.tar.gz
+```
 
+```
 ./configure \
 --prefix=/usr/share/nginx \
 --sbin-path=/usr/sbin/nginx \
@@ -71,22 +81,31 @@ wget https://nginx.org/download/nginx-1.20.1.tar.gz
 
 make modules
 cp objs/ngx_http_modsecurity_module.so /usr/share/nginx/modules/
+```
+
+***
 
 [nginx.conf]
+```
 # ModSec
 load_module modules/ngx_http_modsecurity_module.so;
+```
 
-
+```
 mkdir /etc/nginx/modsec
 wget -P /etc/nginx/modsec/ https://raw.githubusercontent.com/SpiderLabs/ModSecurity/v3/master/modsecurity.conf-recommended
 mv /etc/nginx/modsec/modsecurity.conf-recommended /etc/nginx/modsec/modsecurity.conf
 cp ModSecurity/unicode.mapping /etc/nginx/modsec
 sed -i 's/SecRuleEngine DetectionOnly/SecRuleEngine On/' /etc/nginx/modsec/modsecurity.conf
+```
 
+***
 
-
+```
 nano /etc/nginx/modsec/main.conf
+```
 
+```
 # From https://github.com/SpiderLabs/ModSecurity/blob/master/
 # modsecurity.conf-recommended
 #
@@ -95,12 +114,20 @@ Include "/etc/nginx/modsec/modsecurity.conf"
 
 # Basic test rule
 SecRule ARGS:testparam "@contains test" "id:1234,deny,status:403"
+```
+
+***
 
 [modsecurity-crs]
+```
 cd /usr/local
 git clone https://github.com/coreruleset/coreruleset /usr/local/modsecurity-crs
 mv /usr/local/modsecurity-crs/crs-setup.conf.example /usr/local/modsecurity-crs/crs-setup.conf
+```
 
+***
+
+```
 $ curl localhost?testparam=test
 <html>
 <head><title>403 Forbidden</title></head>
@@ -109,3 +136,4 @@ $ curl localhost?testparam=test
 <hr><center>nginx/1.13.1</center>
 </body>
 </html>
+```
