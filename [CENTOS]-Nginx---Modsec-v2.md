@@ -1,7 +1,5 @@
-yum install libxslt-devel 
-yum install gd gd-devel
-yum install perl-ExtUtils-Embed
-yum install gperftools-devel
+yum install libxslt-devel gd gd-devel perl-ExtUtils-Embed gperftools-devel
+
 
 
 [ModSecurity]
@@ -98,6 +96,10 @@ Include "/etc/nginx/modsec/modsecurity.conf"
 # Basic test rule
 SecRule ARGS:testparam "@contains test" "id:1234,deny,status:403"
 
+[modsecurity-crs]
+cd /usr/local
+git clone https://github.com/coreruleset/coreruleset /usr/local/modsecurity-crs
+mv /usr/local/modsecurity-crs/crs-setup.conf.example /usr/local/modsecurity-crs/crs-setup.conf
 
 $ curl localhost?testparam=test
 <html>
