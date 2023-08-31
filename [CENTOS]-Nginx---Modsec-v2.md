@@ -1,11 +1,13 @@
+**[development-tools]**
 ```
+yum groupinstall "Development tools" 
 yum install libxslt-devel gd gd-devel perl-ExtUtils-Embed gperftools-devel
 ```
 
 ***
 
 
-[ModSecurity]
+**[ModSecurity]**
 ```
 git clone --depth 1 -b v3/master --single-branch https://github.com/SpiderLabs/ModSecurity
 cd ModSecurity
@@ -20,16 +22,20 @@ cd ..
 
 ***
 
-[ModSecurity-nginx]
+**[ModSecurity-nginx]**
 ```
 git clone --depth 1 https://github.com/SpiderLabs/ModSecurity-nginx
 ```
 
-[Nginx]
+***
+
+**[Nginx]**
 ```
 wget https://nginx.org/download/nginx-1.20.1.tar.gz
+cd nginx-1.20.1
+nginx -V
 ```
-
+**[configure nginx using modsecurity modules]**
 ```
 ./configure \
 --prefix=/usr/share/nginx \
@@ -81,12 +87,19 @@ wget https://nginx.org/download/nginx-1.20.1.tar.gz
 
 make modules
 cp objs/ngx_http_modsecurity_module.so /usr/share/nginx/modules/
+cd ..
 ```
 
 ***
 
-[nginx.conf]
+**[enable modsecurity for nginx]**
+
 ```
+nano /etc/nginx/nginx.conf
+```
+
+```
+# /etc/nginx/nginx.conf
 # ModSec
 load_module modules/ngx_http_modsecurity_module.so;
 ```
