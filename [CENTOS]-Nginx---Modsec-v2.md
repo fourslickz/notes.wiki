@@ -7,7 +7,8 @@ yum install libxslt-devel gd gd-devel perl-ExtUtils-Embed gperftools-devel pcre2
 ***
 
 
-**[ModSecurity]** installed path /usr/local/modsecurity
+**[ModSecurity]** 
+installed path /usr/local/modsecurity
 ```
 cd /usr/local/src
 git clone --depth 1 -b v3/master --single-branch https://github.com/SpiderLabs/ModSecurity
