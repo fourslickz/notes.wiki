@@ -1,7 +1,7 @@
 **[development-tools]**
 ```
 yum groupinstall "Development tools" 
-yum install libxslt-devel gd gd-devel perl-ExtUtils-Embed gperftools-devel pcre2-devel lua-devel ssdeep-devel
+yum install libxslt-devel gd gd-devel perl-ExtUtils-Embed gperftools-devel pcre2-devel lua-devel ssdeep-devel lmdb-devel yajl-devel
 ```
 
 ***
