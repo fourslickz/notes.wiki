@@ -133,7 +133,7 @@ SecRule ARGS:testparam "@contains test" "id:1234,deny,status:403"
 
 ***
 
-[modsecurity-crs]
+[modsecurity-crs] `OWASP ModSecurity Core Rule Set (CRS)`
 ```
 cd /usr/local
 git clone https://github.com/coreruleset/coreruleset /usr/local/modsecurity-crs
