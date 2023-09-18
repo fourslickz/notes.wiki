@@ -1,0 +1,30 @@
+**nano /etc/openvpn/server/server.conf**
+```
+local 202.43.255.77
+port 1194
+proto udp
+dev tun
+ca ca.crt
+cert server.crt
+key server.key
+dh dh.pem
+auth SHA512
+tls-crypt tc.key
+topology subnet
+server 10.8.0.0 255.255.255.0
+#push "redirect-gateway def1 bypass-dhcp"
+ifconfig-pool-persist ipp.txt
+#push "dhcp-option DNS 8.8.8.8"
+#push "dhcp-option DNS 1.1.1.1"
+#push "block-outside-dns"
+keepalive 10 120
+cipher AES-256-CBC
+user nobody
+group nobody
+persist-key
+persist-tun
+verb 3
+crl-verify crl.pem
+explicit-exit-notify
+push "route 10.103.240.210 255.255.255.255 10.8.0.1"
+```
