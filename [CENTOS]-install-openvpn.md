@@ -324,7 +324,7 @@ Inline file created:
 * /etc/openvpn/server/easy-rsa/pki/inline/client.inline
 
 
-ferdi added. Configuration available in: /root/client.ovpn
+client added. Configuration available in: /root/client.ovpn
 [root@server src]#
 ```
 
