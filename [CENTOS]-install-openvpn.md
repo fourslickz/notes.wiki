@@ -272,6 +272,18 @@ systemctl start openvpn-server@server.service
 
 ***
 
+**linux client**
+```
+yum install openvpn easy-rsa
+systemctl start openvpn@client-config
+cp client.ovpn /etc/openvpn/client-config.conf
+systemctl start openvpn@client-config
+systemctl status openvpn@client-config
+systemctl enable openvpn@client-config
+```
+
+***
+
 **windows client**
 ```
 https://openvpn.net/community-downloads/
