@@ -257,3 +257,6 @@ The client configuration is available in: /root/devops.ovpn
 New clients can be added by running this script again.
 [root@server src]#
 ```
+```
+/usr/sbin/openvpn --status /run/openvpn-server/status-server.log --status-version 2 --suppress-timestamps --config server.conf
+```
