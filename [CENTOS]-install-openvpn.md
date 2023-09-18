@@ -265,6 +265,11 @@ New clients can be added by running this script again.
 /usr/sbin/openvpn --status /run/openvpn-server/status-server.log --status-version 2 --suppress-timestamps --config server.conf
 ```
 
+```
+systemctl enable openvpn-server@server.service
+systemctl start openvpn-server@server.service
+```
+
 ***
 
 **windows client**
