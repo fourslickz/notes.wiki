@@ -271,9 +271,9 @@ systemctl start openvpn-server@server.service
 ```
 
 ***
-**add clientconfig**
+**add client config**
 ```
-[root@Live-DB src]# bash openvpn-install.sh
+[root@server src]# bash openvpn-install.sh
 OpenVPN is already installed.
 
 Select an option:
@@ -284,7 +284,7 @@ Select an option:
 Option: 1
 
 Provide a name for the client:
-Name: ferdi
+Name: client
 
 * Using Easy-RSA configuration:
   /etc/openvpn/server/easy-rsa/pki/vars
@@ -300,14 +300,14 @@ writing new private key to '/etc/openvpn/server/easy-rsa/pki/ce7c6890/temp.1.1'
 Notice
 ------
 Keypair and certificate request completed. Your files are:
-* req: /etc/openvpn/server/easy-rsa/pki/reqs/ferdi.req
-* key: /etc/openvpn/server/easy-rsa/pki/private/ferdi.key
+* req: /etc/openvpn/server/easy-rsa/pki/reqs/client.req
+* key: /etc/openvpn/server/easy-rsa/pki/private/client.key
 
 Using configuration from /etc/openvpn/server/easy-rsa/pki/ce7c6890/temp.4.1
 Check that the request matches the signature
 Signature ok
 The Subject's Distinguished Name is as follows
-commonName            :ASN.1 12:'ferdi'
+commonName            :ASN.1 12:'client'
 Certificate is to be certified until Sep 15 12:58:58 2033 GMT (3650 days)
 
 Write out database with 1 new entries
@@ -316,16 +316,16 @@ Data Base Updated
 Notice
 ------
 Certificate created at:
-* /etc/openvpn/server/easy-rsa/pki/issued/ferdi.crt
+* /etc/openvpn/server/easy-rsa/pki/issued/client.crt
 
 Notice
 ------
 Inline file created:
-* /etc/openvpn/server/easy-rsa/pki/inline/ferdi.inline
+* /etc/openvpn/server/easy-rsa/pki/inline/client.inline
 
 
-ferdi added. Configuration available in: /root/ferdi.ovpn
-[root@Live-DB src]#
+ferdi added. Configuration available in: /root/client.ovpn
+[root@server src]#
 ```
 
 ***
