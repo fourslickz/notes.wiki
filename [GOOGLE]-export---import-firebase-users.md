@@ -4,6 +4,12 @@ https://firebase.google.com/docs/cli/auth
 ```
 
 ***
+**login**
+```
+firebase login
+```
+
+***
 
 **show projects**
 ```
