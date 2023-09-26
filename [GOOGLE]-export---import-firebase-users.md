@@ -1,3 +1,10 @@
+RTFM
+```
+https://firebase.google.com/docs/cli/auth
+```
+
+***
+
 **show projects**
 ```
 firebase projects:list
