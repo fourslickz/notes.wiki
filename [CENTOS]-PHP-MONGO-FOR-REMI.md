@@ -1,12 +1,13 @@
 ```
+yum -y install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+yum-config-manager --disable 'remi-php*'
+yum-config-manager --enable remi-php74
+yum -y install php74-php-{cli,fpm,mysqlnd,zip,devel,gd,mbstring,curl,xml,pear,bcmath,json,opcache,redis,memcache}
+```
+
+```
 yum install -y php74-php-devel php74-php-pear 
-```
-```
 /opt/remi/php74/root/usr/bin/pecl install mongodb
-```
-```
 echo extension=mongodb.so > /etc/opt/remi/php74/php.d/20-mongodb.ini
-```
-```
 service php74-php-fpm restart
 ```
