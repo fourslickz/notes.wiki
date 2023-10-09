@@ -20,6 +20,11 @@ listen.group = nginx
 listen.mode = 0660
 ```
 
+```
+systemctl enable php74-php-fpm
+systemctl start php74-php-fpm
+```
+
 ***
 
 ```
