@@ -5,6 +5,23 @@ yum-config-manager --enable remi-php74
 yum -y install php74-php-{cli,fpm,mysqlnd,zip,devel,gd,mbstring,curl,xml,pear,bcmath,json,opcache,redis,memcache}
 ```
 
+***
+
+```
+nano /etc/opt/remi/php74/php-fpm.d/www.conf
+```
+
+```
+user = nginx
+group = nginx
+listen = /var/run/php-fpm/php74-fpm.sock;
+listen.owner = nginx
+listen.group = nginx
+listen.mode = 0660
+```
+
+***
+
 ```
 yum install -y php74-php-devel php74-php-pear 
 /opt/remi/php74/root/usr/bin/pecl install mongodb
