@@ -3,7 +3,7 @@
 :global networks {".facebook.com"; ".facebook.net"; ".fbcdn.net";  ".fbsbx.com";  ".fb.com"; ".fb.gg"; ".fbwat.ch "; ".messenger.com"; ".m.me"} 
 :foreach domain in=$networks do={
     :put ("$domain")
-    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content= $domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
+    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
 ```
 ```
@@ -11,7 +11,7 @@
 :global networks {".instagram.com"; ".cdninstagram.com"} 
 :foreach domain in=$networks do={
     :put ("$domain")
-    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content= $domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
+    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
 ```
 ```
@@ -19,7 +19,7 @@
 :global networks {".tiktok.com"; ".tiktokv.com"; ".tiktokcdn.com"; ".byteoversea.com"; ".ibyteimg.com"; ".ibytedtos.com"; ".twitter.com"; ".twimg.com"; ".t.co"} 
 :foreach domain in=$networks do={
     :put ("$domain")
-    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content= $domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
+    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
 ```
 ```
@@ -27,6 +27,6 @@
 :global networks {".snackvideo.com"; ".myqcloud.com"; ".snackvideo.in"; ".myqcloud.com"} 
 :foreach domain in=$networks do={
     :put ("$domain")
-    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content= $domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
+    /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
 ```
