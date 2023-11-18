@@ -1,10 +1,13 @@
 ```
 :global addressListName FACEBOOK
-:global networks {".facebook.com"; ".facebook.net"; ".fbcdn.net";  ".fbsbx.com";  ".fb.com"; ".fb.gg"; ".fbwat.ch "; ".messenger.com"; ".m.me"} 
+:global networks {".facebook.com"; ".facebook.net"; ".fbcdn.net";  ".fbsbx.com";  ".fb.com"; ".fb.gg"; ".fbwat.ch"; ".messenger.com"; ".m.me"} 
 :foreach domain in=$networks do={
     :put ("$domain")
     /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
+
+/ip firewall mangle add action=mark-connection chain=prerouting dst-address-list=$addressListName new-connection-mark="CONN-$addressListName" passthrough=yes src-address-list=LOCAL-SCOPE
+/ip firewall mangle add action=mark-packet chain=prerouting connection-mark="CONN-$addressListName" new-packet-mark="PACKET-$addressListName" passthrough=no src-address-list=LOCAL-SCOPE
 ```
 ```
 :global addressListName INSTAGRAM
@@ -13,6 +16,9 @@
     :put ("$domain")
     /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
+
+/ip firewall mangle add action=mark-connection chain=prerouting dst-address-list=$addressListName new-connection-mark="CONN-$addressListName" passthrough=yes src-address-list=LOCAL-SCOPE
+/ip firewall mangle add action=mark-packet chain=prerouting connection-mark="CONN-$addressListName" new-packet-mark="PACKET-$addressListName" passthrough=no src-address-list=LOCAL-SCOPE
 ```
 ```
 :global addressListName TIKTOK
@@ -21,6 +27,9 @@
     :put ("$domain")
     /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
+
+/ip firewall mangle add action=mark-connection chain=prerouting dst-address-list=$addressListName new-connection-mark="CONN-$addressListName" passthrough=yes src-address-list=LOCAL-SCOPE
+/ip firewall mangle add action=mark-packet chain=prerouting connection-mark="CONN-$addressListName" new-packet-mark="PACKET-$addressListName" passthrough=no src-address-list=LOCAL-SCOPE
 ```
 ```
 :global addressListName SNACKVIDEO
@@ -29,4 +38,7 @@
     :put ("$domain")
     /ip firewall raw add action=add-dst-to-address-list address-list=$addressListName address-list-timeout=1d chain=prerouting content=$domain dst-address-list=!LOCAL-SCOPE src-address-list=LOCAL-SCOPE
 }
+
+/ip firewall mangle add action=mark-connection chain=prerouting dst-address-list=$addressListName new-connection-mark="CONN-$addressListName" passthrough=yes src-address-list=LOCAL-SCOPE
+/ip firewall mangle add action=mark-packet chain=prerouting connection-mark="CONN-$addressListName" new-packet-mark="PACKET-$addressListName" passthrough=no src-address-list=LOCAL-SCOPE
 ```
