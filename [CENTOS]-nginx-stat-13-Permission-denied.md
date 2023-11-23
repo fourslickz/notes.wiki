@@ -5,9 +5,9 @@ gpasswd -a nginx dvps
 chmod g+x /home/dvps && chmod g+x /home/dvps/public_html
 nginx -s reload
 ```
-
+**Protect Home**
 ```
-nano /etc/nginx/sites-available/news.pramuka.id.conf
+nano  /etc/systemd/system/multi-user.target.wants/php-fpm.service
 ```
 ```
 # It's not recommended to modify this file in-place, because it
@@ -30,6 +30,6 @@ RuntimeDirectoryMode=0755
 [Install]
 WantedBy=multi-user.target
 
-**ProtectHome=false**
+ProtectHome=false
 
 ```
