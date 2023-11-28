@@ -330,7 +330,7 @@ client added. Configuration available in: /root/client.ovpn
 
 ***
 
-**linux client**
+**centos client**
 ```
 yum install openvpn easy-rsa
 systemctl start openvpn@client-config
@@ -339,7 +339,15 @@ systemctl start openvpn@client-config
 systemctl status openvpn@client-config
 systemctl enable openvpn@client-config
 ```
-
+***
+**ubuntu client**
+```
+apt-get install openvpn
+cp client.ovpn /etc/openvpn/client.conf
+systemctl start openvpn@client
+systemctl enable openvpn@client
+systemctl status openvpn@client
+```
 ***
 
 **windows client**
