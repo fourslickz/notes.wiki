@@ -2,9 +2,11 @@
 ```
 git branch -D dev
 git checkout -b dev master
+git push -u origin +dev
 
 git branch -D staging
 git checkout -b staging master
+git push -u origin +staging
 ```
 
 ***
