@@ -16,6 +16,7 @@ git push -u origin +staging
 ```
 git fetch
 git reset origin/dev --hard
+git push -u bare-repo-dev +dev
 ```
 ***
 
@@ -23,4 +24,5 @@ git reset origin/dev --hard
 ```
 git fetch
 git reset origin/staging --hard
+git push -u bare-repo-staging +staging
 ```
