@@ -1,4 +1,11 @@
 ```
+/ ip address
+add address=192.168.1.251/24 network=192.168.1.0 interface=ether1 actual-interface=ether1 
+add address=10.10.2.3/24 network=10.10.2.0 interface=ether2 actual-interface=ether2 
+add address=10.10.4.3/24 network=10.10.4.0 interface=ether4 actual-interface=ether4 
+```
+
+```
 # ROUTE-BROWSING
 / ip firewall mangle
 add chain=prerouting action=mark-routing new-routing-mark=ROUTE-BROWSING passthrough=no protocol=tcp src-address-list=LAN dst-address-list=!LOCAL-NET dst-port=80,443,8080
