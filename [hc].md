@@ -6,6 +6,16 @@ add address=10.10.4.3/24 network=10.10.4.0 interface=ether4 actual-interface=eth
 ```
 
 ```
+/ ip firewall address-list
+add list=LAN address=192.168.1.0/24
+add list=LOCAL-NET address=192.168.1.0/24
+add list=LOCAL-NET address=10.10.2.0/24
+add list=LOCAL-NET address=10.10.4.0/24
+add list=SERVER-GAME address=192.168.1.200
+add list=WIFI address=192.168.1.120
+```
+
+```
 # ROUTE-BROWSING
 / ip firewall mangle
 add chain=prerouting action=mark-routing new-routing-mark=ROUTE-BROWSING passthrough=no protocol=tcp src-address-list=LAN dst-address-list=!LOCAL-NET dst-port=80,443,8080
