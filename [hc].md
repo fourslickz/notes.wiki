@@ -39,3 +39,13 @@ add chain=prerouting action=mark-routing new-routing-mark=ROUTE-BROWSING passthr
        / queue tree add name="pc-$e" parent=ALL packet-mark="packet-browsing-$e" limit-at=0 queue=default-small priority=8 max-limit=30M burst-limit=0 burst-threshold=0 burst-time=0s
 }
 ```
+
+```
+/ ip route
+add dst-address=0.0.0.0/0 gateway=10.10.4.1 gateway-status=10.10.4.1 inactive distance=1 scope=30 target-scope=10 routing-mark=ROUTE-BROWSING comment="BROWSING-INDIHOME"
+add dst-address=0.0.0.0/0 gateway=10.10.2.1 gateway-status=10.10.2.1 inactive distance=1 scope=30 target-scope=10 routing-mark=ROUTE-BROWSING comment="BROWSING-GLOBALEXTREME"
+add dst-address=0.0.0.0/0 gateway=10.10.4.1 gateway-status=10.10.4.1 reachable via  ether4 distance=1 scope=30 target-scope=10 routing-mark=ROUTE-SERVER-GAME comment="SERVER-GAME-INDIHOME"
+add dst-address=0.0.0.0/0 gateway=10.10.2.1 gateway-status=10.10.2.1 inactive distance=1 scope=30 target-scope=10 routing-mark=ROUTE-SERVER-GAME comment="SERVER-GAME-GLOBALEXTREME"
+add dst-address=0.0.0.0/0 gateway=10.10.2.1 gateway-status=10.10.2.1 reachable via  ether2 distance=1 scope=30 target-scope=10 comment="GAME-GLOBALEXTREME"
+add dst-address=0.0.0.0/0 gateway=10.10.4.1 gateway-status=10.10.4.1 inactive distance=1 scope=30 target-scope=10 comment="GAME-INDIHOME"
+```
