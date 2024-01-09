@@ -1,5 +1,9 @@
 **on local computer**
 ```
+cd ~/CODE/repository
+```
+
+```
 git branch -D dev
 git checkout -b dev master
 git push -u origin +dev
@@ -14,6 +18,9 @@ git push -u origin +staging
 
 **on server dev**
 ```
+cd ~/cicd/dev/repository
+```
+```
 git fetch
 git reset origin/dev --hard
 git push -u bare-repo-dev +dev
@@ -21,6 +28,10 @@ git push -u bare-repo-dev +dev
 ***
 
 **on server staging**
+```
+cd ~/cicd/staging/repository
+```
+
 ```
 git fetch
 git reset origin/staging --hard
