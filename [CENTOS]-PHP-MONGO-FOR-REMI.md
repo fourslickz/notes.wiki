@@ -35,6 +35,30 @@ service php74-php-fpm restart
 ```
 
 ***
+```
+yum install epel-release
+yum install certbot-nginx
+```
+
+***
+
+```
+yum install -y gcc-c++ make
+curl -sL https://rpm.nodesource.com/setup_16.x | sudo -E bash -
+yum install -y nodejs
+npm i -g pm2
+```
+
+*** 
+
+```
+yum install supervisor
+systemctl enable supervisor
+systemctl enable supervisord
+systemctl start supervisord
+```
+
+***
 
 ```
 nano /etc/yum.repos.d/MariaDB.repo
