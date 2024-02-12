@@ -36,6 +36,27 @@ service php74-php-fpm restart
 
 ***
 ```
+yum install nginx
+mkdir -p /etc/nginx/sites-available
+mkdir -p /etc/nginx/sites-enabled
+nano /etc/nginx/nginx.conf
+```
+
+```
+    # vhost location
+    include /etc/nginx/sites-enabled/*.conf;
+    server_names_hash_bucket_size 64;
+
+```
+
+```
+systemctl enable nginx
+systemctl start nginx
+```
+
+***
+
+```
 yum install epel-release
 yum install certbot-nginx
 ```
