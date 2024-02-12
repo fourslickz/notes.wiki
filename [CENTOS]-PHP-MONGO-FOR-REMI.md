@@ -33,3 +33,30 @@ yum install -y php74-php-devel php74-php-pear
 echo extension=mongodb.so > /etc/opt/remi/php74/php.d/20-mongodb.ini
 service php74-php-fpm restart
 ```
+
+***
+
+```
+nano /etc/yum.repos.d/MariaDB.repo
+```
+```
+[mariadb]
+name = MariaDB
+baseurl = http://yum.mariadb.org/10.6/centos7-amd64
+gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
+gpgcheck=1
+```
+```
+yum update
+yum install mariadb-server
+systemctl enable mariadb
+systemctl start mariadb
+```
+
+```
+mysql -u root -p
+```
+```
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'integrasi2018';
+flush privileges;
+```
