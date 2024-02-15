@@ -31,6 +31,7 @@ systemctl start php74-php-fpm
 ```
 setsebool -P httpd_can_network_connect 1
 chcon -Rt httpd_sys_content_t /var/www/app/
+setenforce Permissive
 ```
 
 ***
