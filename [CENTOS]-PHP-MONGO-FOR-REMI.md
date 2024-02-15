@@ -102,6 +102,6 @@ systemctl start mariadb
 mysql -u root -p
 ```
 ```
-ALTER USER 'root'@'localhost' IDENTIFIED BY 'integrasi2018';
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'yourpassword';
 flush privileges;
 ```
