@@ -21,8 +21,15 @@ listen.mode = 0660
 ```
 
 ```
+mkdir /var/run/php-fpm/
 systemctl enable php74-php-fpm
 systemctl start php74-php-fpm
+```
+
+***
+
+```
+setsebool -P httpd_can_network_connect 1
 ```
 
 ***
