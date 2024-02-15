@@ -105,3 +105,24 @@ mysql -u root -p
 ALTER USER 'root'@'localhost' IDENTIFIED BY 'yourpassword';
 flush privileges;
 ```
+
+***
+
+```
+yum install wget net-tools
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-server-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-shell-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-tools-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-mongos-4.0.3-1.el7.x86_64.rpm
+
+rpm -ivh mongodb-org-server-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-shell-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-mongos-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-tools-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-4.0.3-1.el7.x86_64.rpm
+
+systemctl enable mongod
+systemctl start mongod
+systemctl status mongod
+```
