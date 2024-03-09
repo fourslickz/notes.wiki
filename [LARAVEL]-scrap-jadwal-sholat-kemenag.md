@@ -10,6 +10,8 @@ use GuzzleHttp\Cookie\CookieJar;
 use GuzzleHttp\Cookie\FileCookieJar;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\File;
+use DOMDocument;
+use DOMXPath;
 
 class DownloadJadwalSholatKemenag extends Command
 {
@@ -81,6 +83,32 @@ class DownloadJadwalSholatKemenag extends Command
         $body = $response->getBody()->getContents();
 
         $this->info($body);
+    }
+    private function getProvince()
+    {
+        $url = 'https://bimasislam.kemenag.go.id/jadwalshalat';
+
+        $client = new Client();
+        $response = $client->get($url);
+        $htmlString = (string) $response->getBody();
+
+        libxml_use_internal_errors(true);
+
+        $doc = new DOMDocument();
+        $doc->loadHTML($htmlString);
+        $xpath = new DOMXPath($doc);
+
+        //$selectProvince = $xpath->query("//select[@id='search_prov']");
+        $selectProvince = $xpath->query("//select");
+        if ($selectProvince->length > 0) {
+            foreach ($selectProvince as $select) {
+                $options = $xpath->query('.//option', $select);
+                foreach ($options as $option) {
+                    $this->line('Value: ' . $option->getAttribute('value'));
+                }
+            }
+        }
+
     }
 }
 ```
