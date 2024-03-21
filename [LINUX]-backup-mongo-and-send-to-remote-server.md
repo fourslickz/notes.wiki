@@ -1,18 +1,20 @@
 ```
 #!/bin/bash
 
-user=yourAdminUser
-pass=yourAdminPass
-host=localhost
-port=27017
+# credentials
+host=ip-server
+port=mysql-port
+user=mysql-username
+pass=mysql-password
 
-dump=/usr/bin/mongodump
-dir=/root/backup_db/mongo
+dump=/usr/bin/mysqldump
+dir=/root/backup_db/mysql
 
-remote_dir=/home/pramuka/backup_db/mongo
-remote_host=ipOfServer
-remote_user=usernameOfServer
-remote_ssh_port=sshPortOfServer
+remote_dir=/home/user/backup_db/mysql
+remote_host=ServerIp
+remote_user=ServerUser
+remote_ssh_port=serverSshPort
+
 
 # backup function
 backup(){
@@ -26,21 +28,30 @@ backup(){
     then mkdir --parents $dir/$tahun/$bulan/$tanggal;
   fi
 
-  # dump
-  $dump --forceTableScan --host $host --port $port -u $user -p $pass --authenticationDatabase $dbs --db $dbs --out $dir/$tahun/$bulan/$tanggal/$dbs-$date
-  zip -rm $dir/$tahun/$bulan/$tanggal/$dbs-$date.zip $dir/$tahun/$bulan/$tanggal/$dbs-$date
+  dump=/usr/bin/mysqldump
+
+  $dump $dbs -u$user -p$pass -h$host > $dir/$tahun/$bulan/$tanggal/$dbs-$date.sql
+  zip -m $dir/$tahun/$bulan/$tanggal/$dbs-$date.zip $dir/$tahun/$bulan/$tanggal/$dbs-$date.sql
 
   cd $dir
   rsync -avz -e "ssh -p 2244" --relative ./$tahun/$bulan/$tanggal/$dbs-$date.zip $remote_user@$remote_host:$remote_dir
 
+  # send to archive server
+  # scp -P $remote_ssh_port $dir/$dbs-$date.zip $remote_user@$remote_host:$remote_dir
+
+  # remove old file
+  # rm -f $dir/$dbs-$date.zip
+
   echo "done";
   echo "";
+  cd ~;
 }
 
 # backup process
-database="db1 db2 db3"
+database="db1 db2"
 for dbs in $database
 do
   backup
 done
+exit 0;
 ```
