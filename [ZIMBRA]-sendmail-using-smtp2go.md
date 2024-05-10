@@ -9,4 +9,6 @@ zmprov ms `zmhostname` zimbraMtaSmtpSaslAuthEnable yes
 zmprov ms `zmhostname` zimbraMtaSmtpCnameOverridesServername no
 zmprov ms `zmhostname` zimbraMtaSmtpTlsSecurityLevel may
 zmprov ms `zmhostname` zimbraMtaSmtpSaslSecurityOptions noanonymous
+zmcontrol restart
+zmcontrol status
 ```
