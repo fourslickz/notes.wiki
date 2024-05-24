@@ -14,14 +14,6 @@ server {
                 deny all;
             }
 
-            location ~ /\.ht {
-                deny all;
-            }
-
-            location ~ /\.git {
-                deny all;
-            }
-
             # Only allow access to index.php and wp-admin directory
             location / {
                 if ($request_uri !~* ^/(index\.php|info\.php|wp-admin/|$)) {
@@ -69,6 +61,10 @@ server {
 
             location ~ /\.ht {
                          deny all;
+            }
+
+            location ~ /\.git {
+                deny all;
             }
 
             location = /favicon.ico {
