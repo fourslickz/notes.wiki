@@ -1,14 +1,57 @@
 ```
 server {
-            root /home/USER/public_html;
+            listen 80;
+            root /var/www/html/YOUR-DOMAIN;
             index index.php index.html;
-            server_name DOMAIN;
+            server_name YOUR-DOMAIN;
 
-            access_log /var/log/nginx/DOMAIN.access.log;
-            error_log /var/log/nginx/DOMAIN.error.log;
+            access_log /var/log/nginx/YOUR-DOMAIN.access.log;
+            error_log /var/log/nginx/YOUR-DOMAIN.error.log;
 
+
+            # Restrict access to sensitive files
+            location ~* wp-config.php {
+                deny all;
+            }
+
+            location ~ /\.ht {
+                deny all;
+            }
+
+            location ~ /\.git {
+                deny all;
+            }
+
+            # Only allow access to index.php and wp-admin directory
             location / {
+                if ($request_uri !~* ^/(index\.php|info\.php|wp-admin/|$)) {
+                    return 403;
+                }
+
                 try_files $uri $uri/ /index.php?$is_args$args =404;
+            }
+
+            # Allow access to PHP files in wp-admin directory from special ip
+            location ~* /wp-admin {
+                allow 139.59.107.53;
+                deny all;
+
+                location ~ \.php$ {
+                        fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+                        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                        include fastcgi_params;
+                }
+            }
+
+            # Deny access to all PHP files except index.php in the root
+            location ~* \.php$ {
+                if ($uri !~* ^/(index|wp-login)\.php) {
+                        return 403;
+                }
+
+                fastcgi_pass unix:/var/run/php-fpm/php-fpm.sock;
+                fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+                include fastcgi_params;
             }
 
             if (!-e $request_filename) {
@@ -43,24 +86,5 @@ server {
                          expires max;
                          log_not_found off;
            }
-
-    listen 443 ssl; # managed by Certbot
-    ssl_certificate /etc/letsencrypt/live/DOMAIN/fullchain.pem; # managed by Certbot
-    ssl_certificate_key /etc/letsencrypt/live/news.pramuka.id/privkey.pem; # managed by Certbot
-    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
-    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
-
-}
-server {
-    if ($host = DOMAIN) {
-        return 301 https://$host$request_uri;
-    } # managed by Certbot
-
-
-            listen 80;
-            server_name DOMAIN;
-    return 404; # managed by Certbot
-
-
 }
 ```
