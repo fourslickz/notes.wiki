@@ -28,5 +28,5 @@ CMD [ "npm", "run", "start" ]
 docker build -t ayo-belajar-homepage:latest .
 docker stop ayo-belajar-homepage
 docker rm ayo-belajar-homepage
-docker run -d -p 3202:3202 -e PORT=3202 --NAME ayo-belajar-homepage ayo-belajar-homepage:latest
+docker run -d -p 3202:3202 -e PORT=3202 --name ayo-belajar-homepage ayo-belajar-homepage:latest
 ```
