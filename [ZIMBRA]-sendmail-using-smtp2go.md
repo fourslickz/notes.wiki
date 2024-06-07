@@ -12,3 +12,6 @@ zmprov ms `zmhostname` zimbraMtaSmtpSaslSecurityOptions noanonymous
 zmcontrol restart
 zmcontrol status
 ```
+
+REFERENCE
+https://www.smtp2go.com/setupguide/zimbra-mta-8-7/
