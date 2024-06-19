@@ -1,3 +1,4 @@
+```
 import threading
 import requests
 
@@ -25,3 +26,4 @@ if __name__ == "__main__":
     num_threads = 10  # Replace with the number of threads you want to use
 
     start_threads(url, num_threads)
+```
