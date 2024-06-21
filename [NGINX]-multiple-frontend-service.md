@@ -1,6 +1,6 @@
 server {
 
-    server_name pramuka.ayosatu.id;
+    server_name YOUR-DOMAIN-NAME;
 
     # repo: AUTH
     location /auth/signin {
