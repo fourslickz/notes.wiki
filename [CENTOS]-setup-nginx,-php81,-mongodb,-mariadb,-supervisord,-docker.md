@@ -50,6 +50,11 @@ baseurl = http://yum.mariadb.org/10.6/centos7-amd64
 gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
 gpgcheck=1
 EOF
+
+
+yum update
+yum install mariadb-server
+yum install mariadb-client
 ```
 
 ```
