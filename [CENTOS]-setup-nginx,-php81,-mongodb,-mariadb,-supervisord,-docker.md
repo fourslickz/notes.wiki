@@ -16,6 +16,27 @@ php81 /tmp/composer-setup.php --install-dir=/usr/local/bin --filename=composer
 ```
 
 ```
+mkdir /usr/local/src/mongo-src
+cd /usr/local/src/mongo-src/
+
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-server-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-shell-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-tools-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-4.0.3-1.el7.x86_64.rpm
+wget https://repo.mongodb.org/yum/redhat/7/mongodb-org/4.0/x86_64/RPMS/mongodb-org-mongos-4.0.3-1.el7.x86_64.rpm
+
+rpm -ivh mongodb-org-server-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-shell-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-mongos-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-tools-4.0.3-1.el7.x86_64.rpm
+rpm -ivh mongodb-org-4.0.3-1.el7.x86_64.rpm
+
+systemctl enable mongod
+systemctl start mongod
+systemctl status mongod
+```
+
+```
 yum install nginx
 systemctl enable nginx
 systemctl restart nginx
