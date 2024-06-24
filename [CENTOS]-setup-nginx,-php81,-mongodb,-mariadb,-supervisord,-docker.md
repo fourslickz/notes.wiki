@@ -1,4 +1,9 @@
 ```
+yum update
+yum install git wget net-tools epel-release gcc-c++ make
+```
+
+```
 yum -y install https://rpms.remirepo.net/enterprise/remi-release-7.rpm
 yum -y install yum-utils
 yum-config-manager --disable 'remi-php*'
@@ -40,6 +45,7 @@ systemctl status mongod
 yum install nginx
 systemctl enable nginx
 systemctl restart nginx
+yum install certbot-nginx
 ```
 
 ```
