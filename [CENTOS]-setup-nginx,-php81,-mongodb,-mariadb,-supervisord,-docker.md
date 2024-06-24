@@ -68,3 +68,12 @@ yum install supervisor
 systemctl enable supervisord
 systemctl start supervisord
 ```
+
+```
+curl -fsSL https://get.docker.com/ | sh
+echo $USER
+sudo usermod -aG docker $USER
+logout
+sudo systemctl restart docker
+docker ps
+```
