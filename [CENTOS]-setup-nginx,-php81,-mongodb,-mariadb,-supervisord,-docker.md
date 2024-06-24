@@ -30,3 +30,9 @@ gpgkey=https://yum.mariadb.org/RPM-GPG-KEY-MariaDB
 gpgcheck=1
 EOF
 ```
+
+```
+yum install supervisor
+systemctl enable supervisord
+systemctl start supervisord
+```
