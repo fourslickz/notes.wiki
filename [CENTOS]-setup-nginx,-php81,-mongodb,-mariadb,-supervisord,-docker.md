@@ -71,9 +71,15 @@ systemctl start supervisord
 
 ```
 curl -fsSL https://get.docker.com/ | sh
+systemctl enable docker
+systemctl start docker
+
 echo $USER
-sudo usermod -aG docker $USER
-logout
-sudo systemctl restart docker
+usermod -aG docker $USER
+systemctl restart docker
+```
+**login as user**
+```
 docker ps
+
 ```
