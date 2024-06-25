@@ -64,6 +64,14 @@ yum install mariadb-client
 ```
 
 ```
+mysql -u root
+ALTER USER 'root'@'localhost' IDENTIFIED BY 'MyN3wP4ssw0rd';
+flush privileges;
+exit;
+```
+
+
+```
 yum install supervisor
 systemctl enable supervisord
 systemctl start supervisord
