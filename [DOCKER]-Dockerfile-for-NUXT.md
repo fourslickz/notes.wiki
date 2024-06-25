@@ -23,7 +23,7 @@ EXPOSE 3202
 CMD [ "npm", "run", "start" ]
 ```
 
-build
+**build**
 ```
 cd /var/www/html/live/your-app-name
 docker build -t live/your-app-name:latest .
