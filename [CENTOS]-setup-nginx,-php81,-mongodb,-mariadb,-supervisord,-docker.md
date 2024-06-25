@@ -45,6 +45,7 @@ systemctl status mongod
 yum install nginx
 systemctl enable nginx
 systemctl restart nginx
+
 yum install certbot-nginx
 ```
 
