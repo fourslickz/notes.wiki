@@ -83,3 +83,16 @@ systemctl restart docker
 docker ps
 
 ```
+
+```
+nano /etc/selinux/config
+
+SELINUX=permissive
+```
+
+
+```
+semanage port -a -t ssh_port_t -p tcp 2244
+semanage port -m -t ssh_port_t -p tcp 2244
+
+```
