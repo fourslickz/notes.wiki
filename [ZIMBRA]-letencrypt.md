@@ -24,7 +24,7 @@ chmod +rx /usr/local/sbin/letsencrypt-zimbra
 ln -s /usr/local/sbin/letsencrypt-zimbra /etc/cron.daily/letsencrypt-zimbra
 /etc/cron.daily/letsencrypt-zimbra
 ```
-
+**Restart zimbra service**
 ```
 sudo su zimbra -c '/opt/zimbra/bin/zmcontrol restart'
 ```
