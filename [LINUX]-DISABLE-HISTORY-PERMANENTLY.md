@@ -1,4 +1,5 @@
 To disable Bash history in Linux, there are several approaches you can take depending on whether you want to disable it temporarily for the current session or permanently for all sessions.
+
 **1. Disable Bash History for the Current Session**
 
 You can disable history recording for the current session by unsetting the HISTFILE variable. This will prevent any commands from being saved to the history file during this session.
@@ -14,6 +15,7 @@ bash
 HISTSIZE=0
 ```
 These commands will take effect immediately but will only last for the duration of the session.
+
 **2. Disable Bash History Permanently**
 
 To permanently disable Bash history for your user, you can add the following lines to your .bashrc or .bash_profile file in your home directory (~/.bashrc or ~/.bash_profile):
@@ -31,6 +33,7 @@ bash
 ```
 source ~/.bashrc
 ```
+
 **3. Disable History for Specific Commands**
 
 If you want to prevent specific commands from being saved to history, you can prefix the command with a space. This requires setting the HISTCONTROL variable to ignorespace:
@@ -47,6 +50,7 @@ bash
 ```
  ls -al  # This command will not be saved to history
 ```
+
 **4. Prevent Writing to History File**
 
 You can prevent the current session's history from being written to the history file by using the following command before logging out or closing the terminal:
