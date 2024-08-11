@@ -67,4 +67,26 @@ Summary:
     Specific Commands: Use HISTCONTROL=ignorespace to prevent specific commands (prefixed with a space) from being saved.
     Prevent Writing: Use history -c && history -w to clear and prevent saving the current session's history.
 
-These methods allow you to control how and whether Bash records command history in Linux.****************
+These methods allow you to control how and whether Bash records command history in Linux.
+
+****************
+
+
+***
+**SCRIPTS**
+```
+echo "unset HISTFILE" >> /root/.bashrc
+echo "HISTSIZE=0" >> /root/.bashrc
+echo "HISTFILESIZE=0" >> /root/.bashrc
+echo "export HISTCONTROL=ignorespace" >> /root/.bashrc
+
+source ~/.bashrc
+
+history -c && history -w
+
+rm -f /var/log/wtmp
+ln -s /dev/null /var/log/wtmp
+
+rm -f /var/log/lastlog
+ln -s /dev/null /var/log/lastlog
+```
