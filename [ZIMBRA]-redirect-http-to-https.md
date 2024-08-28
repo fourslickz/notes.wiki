@@ -8,5 +8,5 @@ check
 
 ```
 su - zimbra
-zmprov gs mail.saad.my.id | grep zimbraReverseProxyMailMode
+zmprov gs mail.domain.tld | grep zimbraReverseProxyMailMode
 ```
