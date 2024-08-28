@@ -3,7 +3,7 @@ certbot certonly -d $(hostname --fqdn) --standalone --preferred-chain  "ISRG Roo
 ```
 
 ```
-cat >> /usr/local/sbbin/letsencrypt-zimbra << EOF
+cat >> /usr/local/sbin/letsencrypt-zimbra << EOF
 #!/bin/bash
 /usr/bin/certbot certonly -d $(hostname --fqdn) --standalone -n --preferred-chain  "ISRG Root X1" --agree-tos --register-unsafely-without-email 
 cp "/etc/letsencrypt/live/$(hostname --fqdn)/privkey.pem" /opt/zimbra/ssl/zimbra/commercial/commercial.key
