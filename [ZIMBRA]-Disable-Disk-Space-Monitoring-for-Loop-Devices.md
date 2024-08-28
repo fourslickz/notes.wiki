@@ -1,0 +1,5 @@
+```
+su - zimbra 
+zmlocalconfig -e zmstat_df_excludes='/dev/loop0:/dev/loop1:/dev/loop2:/dev/loop3:/dev/loop4:/dev/loop5:/dev/loop6'
+zmstatctl restart 
+```
