@@ -1,4 +1,10 @@
 ```
+[root@live-apps ~]# nano /etc/redis.conf 
+
+maxclients 10000
+```
+
+```
 127.0.0.1:6379> info clients
 # Clients
 connected_clients:458
