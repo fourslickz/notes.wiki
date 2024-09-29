@@ -1,0 +1,3 @@
+```
+sed -i 's/utf8mb4_0900_ai_ci/utf8mb4_general_ci/g' your-dump-file.sql
+```
