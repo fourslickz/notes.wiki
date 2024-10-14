@@ -1,3 +1,4 @@
+```
 /ip address add address=192.168.1.1/24 interface=ether1
 /ip address add address=192.168.2.1/24 interface=ether2
 
@@ -10,3 +11,4 @@
 
 /routing ospf neighbor print
 /routing ospf route print
+```
