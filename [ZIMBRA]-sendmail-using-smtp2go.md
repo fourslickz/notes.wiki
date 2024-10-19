@@ -1,3 +1,4 @@
+**INTEGRATION**
 ```
 su zimbra -
 zmprov ms `zmhostname` zimbraMtaRelayHost mail.smtp2go.com:2525
@@ -12,6 +13,8 @@ zmprov ms `zmhostname` zimbraMtaSmtpSaslSecurityOptions noanonymous
 zmcontrol restart
 zmcontrol status
 ```
+
+**PROTECT SMTP**
 ```
 zmprov ms yourdomain zimbraMtaMyNetworks "127.0.0.0/8 [::1]/128 10.130.249.x/32 134.209.103.x/32"
 zmmtactl restart
