@@ -1,13 +1,14 @@
 To synchronize files between two DigitalOcean Spaces (buckets) using rclone, follow these steps. This will allow you to sync data directly between two spaces without involving a local server.
 
-Steps to Sync Between Two DigitalOcean Spaces
-Ensure rclone is installed (as shown previously).
+**# Steps to Sync Between Two DigitalOcean Spaces**
 
-Configure both DigitalOcean Spaces in rclone:
+1. Ensure rclone is installed (as shown previously).
 
-Run the command:
+2. Configure both DigitalOcean Spaces in rclone:
 
-bash
+> * Run the command:
+
+> bash
 ```
 rclone config
 ```
