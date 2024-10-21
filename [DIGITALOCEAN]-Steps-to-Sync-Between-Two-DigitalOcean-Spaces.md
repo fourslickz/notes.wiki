@@ -6,7 +6,7 @@ To synchronize files between two DigitalOcean Spaces (buckets) using rclone, fol
 
 2. Configure both DigitalOcean Spaces in rclone:
 
-Run the command:
+* * Run the command:
 
 bash
 ```
