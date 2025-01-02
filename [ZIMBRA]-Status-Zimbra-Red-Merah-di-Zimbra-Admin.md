@@ -26,3 +26,7 @@ su - zimbra
 su - zimbra
 zmcontrol restart
 ```
+
+```
+su - zimbra -c "/opt/zimbra/libexec/zmstatuslog"
+```
