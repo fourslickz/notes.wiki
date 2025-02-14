@@ -76,6 +76,8 @@ mariabackup --prepare --target-dir=/backup/mariadb/full-YYYY-MM-DD/
 ## 3. Restore ke direktori MariaDB:
 ```
 systemctl stop mariadb
+mv /var/lib/mysql /var/lib/mysql_old
+mkdir /var/lib/mysql
 mariabackup --copy-back --target-dir=/backup/mariadb/full-YYYY-MM-DD/
 chown -R mysql:mysql /var/lib/mysql
 systemctl start mariadb
