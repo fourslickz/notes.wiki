@@ -1,3 +1,4 @@
+## MAIN SCRIPT
 ```
 #!/bin/bash
 
@@ -72,7 +73,7 @@ mariabackup --prepare --apply-log-only --target-dir=/backup/mariadb/full-YYYY-MM
 mariabackup --prepare --target-dir=/backup/mariadb/full-YYYY-MM-DD/
 ```
 
-## Restore ke direktori MariaDB:
+## 3. Restore ke direktori MariaDB:
 ```
 systemctl stop mariadb
 mariabackup --copy-back --target-dir=/backup/mariadb/full-YYYY-MM-DD/
