@@ -60,23 +60,22 @@ echo "Backup selesai: $(date)"
 ```
 0 * * * * /usr/local/bin/backup_mariadb.sh >> /var/log/mariadb_backup.log 2>&1
 ```
-## 1. Pindahkan backup ke server tujuan:
+## 1. Masuk ke Server B dan cari backup terbaru:
 ```
-rsync -avz /backup/mariadb/full-YYYY-MM-DD/ user@serverB:/backup/full/
-rsync -avz /backup/mariadb/inc-YYYY-MM-DD-HH/ user@serverB:/backup/inc1/
+ls -ltr /backup/mariadb/
 ```
 
 ## 2. Persiapkan sebelum restore:
 ```
-mariabackup --prepare --apply-log-only --target-dir=/backup/full/
-mariabackup --prepare --apply-log-only --target-dir=/backup/full/ --incremental-dir=/backup/inc1/
-mariabackup --prepare --target-dir=/backup/full/
+mariabackup --prepare --apply-log-only --target-dir=/backup/mariadb/full-YYYY-MM-DD/
+mariabackup --prepare --apply-log-only --target-dir=/backup/mariadb/full-YYYY-MM-DD/ --incremental-dir=/backup/mariadb/inc-YYYY-MM-DD-HH/
+mariabackup --prepare --target-dir=/backup/mariadb/full-YYYY-MM-DD/
 ```
 
 ## Restore ke direktori MariaDB:
 ```
 systemctl stop mariadb
-mariabackup --copy-back --target-dir=/backup/full/
+mariabackup --copy-back --target-dir=/backup/mariadb/full-YYYY-MM-DD/
 chown -R mysql:mysql /var/lib/mysql
 systemctl start mariadb
 ```
