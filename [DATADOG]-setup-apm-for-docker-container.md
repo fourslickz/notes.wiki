@@ -58,9 +58,16 @@ services:
         loki-external-labels: "namespace=be,env=dev,service=be-service-giat,container_name=be-service-giat-dev"
 ```
 ## PACKAGE.JSON
+add package and add --require dd-trace/init for running command
 ```
+"dependencies": {
     "dd-trace": "^5.42.0",
     "express": "^4.21.2",
+},
+"scripts": {
+    "start:dev": "dotenv -e .env.development -- node --require dd-trace/init node_modules/.bin/nest start --watch",
+    "start:prod": "dotenv -e .env.production -- node --require dd-trace/init dist/main",
+}
 ```
 
 ## curl inside container
