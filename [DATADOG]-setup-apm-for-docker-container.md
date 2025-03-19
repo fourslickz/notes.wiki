@@ -3,6 +3,23 @@
 docker network create datadog
 docker network ls
 ```
+## create config php
+```
+mkdir -p /opt/datadog-agent/conf.d/php_fpm.d/
+nano /opt/datadog-agent/conf.d/php_fpm.d/conf.yaml
+```
+```
+init_config:
+
+instances:
+  - status_url: http://10.130.249.212:9000/status  # For PHP 7.4 (Port 9000)
+    tags:
+      - "php_version:7.4"
+  
+  - status_url: unix:///var/run/php-fpm/php81-fpm.sock/status  # For PHP 8.1 (Socket)
+    tags:
+      - "php_version:8.1"
+```
 ## setup dd-agent container
 ```
 docker run -d --name datadog-agent \
@@ -15,7 +32,9 @@ docker run -d --name datadog-agent \
               -v /etc/passwd:/etc/passwd:ro \
               -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro \
               -v /var/lib/docker/containers:/var/lib/docker/containers:ro \
-              -e DD_API_KEY=<YOUR-DATADOG-KEY> \
+              -v /var/run/php-fpm/:/var/run/php-fpm/:ro \
+              -v /opt/datadog-agent/conf.d/php_fpm.d/:/etc/datadog-agent/conf.d/php_fpm.d/:ro \
+              -e DD_API_KEY=<KEY> \
               -e DD_APM_ENABLED=true \
               -e DD_LOGS_ENABLED=true \
               -e DD_LOGS_CONFIG_CONTAINER_COLLECT_ALL=true \
@@ -24,7 +43,12 @@ docker run -d --name datadog-agent \
               -e DD_APM_RECEIVER_SOCKET=/var/run/datadog/apm.socket \
               gcr.io/datadoghq/agent:latest
 ```
-
+## EDIT www.conf
+```
+env[DD_SERVICE] = '"backend"'
+env[DD_ENV] = '"staging"'
+env[DD_VERSION] = '"1.0.0"'
+```
 
 ## docker-compose.yml
 ```
