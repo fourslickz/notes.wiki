@@ -1,4 +1,4 @@
-##
+## setup laravel project config
 ```
 mkdir -p /opt/datadog-agent/conf.d/laravel.d
 nano /opt/datadog-agent/conf.d/laravel.d/conf.yaml
