@@ -1,3 +1,32 @@
+## setup datadog-agent
+```
+docker run -d --name datadog-agent \
+              --network datadog \
+              --cgroupns host \
+              --pid host \
+              --privileged \
+              -p 8126:8126 \
+              -v /var/run/datadog/:/var/run/datadog/ \
+              -v /var/run/docker.sock:/var/run/docker.sock:ro \
+              -v /proc/:/host/proc/:ro \
+              -v /etc/passwd:/etc/passwd:ro \
+              -v /sys/fs/cgroup/:/host/sys/fs/cgroup:ro \
+              -v /var/lib/docker/containers:/var/lib/docker/containers:ro \
+              -v /var/run/php-fpm/:/var/run/php-fpm/:ro \
+              -v /opt/datadog-agent/conf.d/:/etc/datadog-agent/conf.d/:ro \
+              -e DD_API_KEY=00378f707729ee067943b40e02762157 \
+              -e DD_APM_ENABLED=true \
+              -e DD_LOGS_ENABLED=true \
+              -e DD_LOGS_CONFIG_CONTAINER_COLLECT_ALL=true \
+              -e DD_LOGS_INJECTION=true \
+              -e DD_APM_NON_LOCAL_TRAFFIC=true \
+              -e DD_PROCESS_CONFIG_PROCESS_COLLECTION_ENABLED=true \
+              -e DD_APM_RECEIVER_SOCKET=/var/run/datadog/apm.socket \
+              -e DD_ENV=production \
+              gcr.io/datadoghq/agent:latest
+```
+
+
 ## install datadog trace library for php
 ```
 curl -LO https://github.com/DataDog/dd-trace-php/releases/latest/download/datadog-setup.php
