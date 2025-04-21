@@ -1,3 +1,5 @@
+## scripts
+nano deploy_repository.sh
 ```
 #!/bin/bash
 # initialize local repo
@@ -52,4 +54,8 @@ cd "$REPO_NAME"
 git remote add "$LOCAL_REMOTE_NAME" "$SSH_URL"
 ```
 
+## run
+```
+bash delopy_repository.sh projectname
+```
 
