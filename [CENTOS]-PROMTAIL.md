@@ -4,6 +4,7 @@ mkdir -p /opt/promtail
 cd /opt/promtail/
 wget https://github.com/grafana/loki/releases/download/v3.3.2/promtail-linux-amd64.zip
 unzip promtail-linux-amd64.zip
+mv promtail-linux-amd64 promtail
 mkdir /var/lib/promtail
 ```
 # create promtail config
