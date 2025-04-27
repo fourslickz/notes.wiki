@@ -42,3 +42,18 @@ exit
 write
 
 ```
+
+
+```
+                [Internet]
+                    |
+                 [Router]
+                /    |    \
+          VLAN 1   VLAN 100 VLAN 200
+       (Management) (Internet) (IPTV)
+          |           |         |
+       DHCP        PPPoE      DHCP / Multicast
+        ONT         ONT        ONT
+
+```
+
