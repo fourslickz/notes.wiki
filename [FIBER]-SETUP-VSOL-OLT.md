@@ -57,3 +57,10 @@ write
 
 ```
 
+```
+VLAN	Fungsi	        Subnet yang direkomendasikan	Catatan
+-----------------------------------------------------------------------------------------------------------
+1	Management ONT	10.1.1.0/24	                IP static / DHCP untuk ONT
+100	Internet User	PPPoE client (no IP needed)	PPPoE Client/Session Based
+200	IPTV	        239.x.x.x                       Multicast / DHCP IP	Biasanya DHCP Client ke STB
+```
