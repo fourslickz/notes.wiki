@@ -1,3 +1,15 @@
+## REFERENCE
+### pm.start_servers       = 25%–35% dari pm.max_children
+### pm.min_spare_servers   = 12%–25% dari pm.max_children
+### pm.max_spare_servers   = 30%–40% dari pm.max_children
+
+## EXAMPLE FOR ALLOCATE 12GB FOR PHP
+pm.max_children = 12000MB / 150MB = ~80
+
+```
+ps -ylC php-fpm --sort:rss | awk '{SUM += $8} END {print SUM/NR/1024 " MB"}'
+```
+
 ## www.conf
 ```
 [www]
