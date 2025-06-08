@@ -1,3 +1,4 @@
+```
 /routing table
 add name=TO-ISP-GAME fib
 add name=TO-ISP-BROWSING fib
@@ -39,3 +40,4 @@ add chain=dstnat protocol=udp dst-port=53 in-interface=bridge-lan action=redirec
 /ip dns
 set servers=203.130.196.6,180.131.144.144 allow-remote-requests=yes
 
+```
