@@ -41,3 +41,29 @@ add chain=dstnat protocol=udp dst-port=53 in-interface=bridge-lan action=redirec
 set servers=203.130.196.6,180.131.144.144 allow-remote-requests=yes
 
 ```
+
+## SCRIPT
+
+```
+# Disable all active static routes
+/ip/route/disable [find where active && static];
+
+# Enable and set GATEWAY-TO-ISP-GAME
+/ip/route/enable [find comment="GATEWAY-TO-ISP-GAME"];
+/ip/route/set [find comment="GATEWAY-TO-ISP-GAME"] gateway=103.113.117.209;
+
+# Enable and set GATEWAY-ISP-BROWSING
+/ip/route/enable [find comment="GATEWAY-ISP-BROWSING"];
+/ip/route/set [find comment="GATEWAY-ISP-BROWSING"] gateway=10.10.2.1;
+
+# Enable and set DNS-TO-ISP-GAME
+/ip/route/enable [find comment="DNS-TO-ISP-GAME"];
+/ip/route/set [find comment="DNS-TO-ISP-GAME"] dst-address=203.130.196.7 gateway=103.113.117.209;
+
+# Enable and set DNS-TO-ISP-BROWSING
+/ip/route/enable [find comment="DNS-TO-ISP-BROWSING"];
+/ip/route/set [find comment="DNS-TO-ISP-BROWSING"] dst-address=45.126.80.8 gateway=10.10.2.1;
+
+# Set DNS server
+/ip/dns/set servers=202.158.3.7,45.126.80.8;
+```
