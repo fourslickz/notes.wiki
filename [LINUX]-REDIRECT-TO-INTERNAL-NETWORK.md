@@ -12,3 +12,9 @@ iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8226 -j DNAT --to-destinati
 iptables -A FORWARD -p tcp -d 10.7.0.26 --dport 8291 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
 iptables -t nat -A POSTROUTING -d 10.7.0.26 -p tcp --dport 8291 -j MASQUERADE
 ```
+
+```
+iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 8220 -j DNAT --to-destination 10.7.0.20:8291
+iptables -A FORWARD -p tcp -d 10.7.0.20 --dport 8291 -m state --state NEW,ESTABLISHED,RELATED -j ACCEPT
+iptables -t nat -A POSTROUTING -d 10.7.0.20 -p tcp --dport 8291 -j MASQUERADE
+```
