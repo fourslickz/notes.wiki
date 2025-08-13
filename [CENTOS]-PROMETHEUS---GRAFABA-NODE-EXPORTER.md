@@ -2,7 +2,7 @@
 ```
 wget https://github.com/prometheus/node_exporter/releases/download/v1.8.0/node_exporter-1.8.0.linux-amd64.tar.gz
 tar zxvf node_exporter-1.8.0.linux-amd64.tar.gz
-Mv node_exporter-1.8.0.linux-amd64/node_exporter /usr/local/bin/
+mv node_exporter-1.8.0.linux-amd64/node_exporter /usr/local/bin/
 ```
 
 ```
