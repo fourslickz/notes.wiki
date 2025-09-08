@@ -32,3 +32,8 @@ Port 2244
 PermitRootLogin no
 PasswordAuthentication no
 ```
+
+## set timezone Asia/Jakarta
+```
+timedatectl set-timezone Asia/Jakarta
+```
