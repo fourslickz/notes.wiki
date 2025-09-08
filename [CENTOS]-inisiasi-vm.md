@@ -43,3 +43,10 @@ timedatectl set-timezone Asia/Jakarta
 timedatectl set-timezone Asia/Jakarta
 ```
 
+## SELINUX
+```
+setsebool -P httpd_can_network_connect 1
+setsebool -P httpd_can_network_connect_db 1
+setsebool -P httpd_can_sendmail 1
+```
+
