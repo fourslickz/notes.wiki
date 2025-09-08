@@ -37,3 +37,9 @@ PasswordAuthentication no
 ```
 timedatectl set-timezone Asia/Jakarta
 ```
+
+## set hostname
+```
+timedatectl set-timezone Asia/Jakarta
+```
+
