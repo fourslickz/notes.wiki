@@ -40,6 +40,25 @@ extension=elastic_apm_loader.so
 elastic_apm.bootstrap_php_part_file=/opt/elastic/apm-agent-php/src/bootstrap_php_part.php
 ```
 
+## buat elastic_apm.ini
+```
+extension=elastic_apm_loader.so
+
+
+elastic_apm.bootstrap_php_part_file = /opt/elastic/apm-agent-php/agent/php/bootstrap_php_part.php
+
+elastic_apm.enabled = true
+elastic_apm.server_url = "http://10.130.249.225:8200"
+elastic_apm.secret_token = ""
+elastic_apm.api_key = "STA4aE1aa0JJMW1aOWR6aERDTGI6Q3hqREE4eGV0RGxmTnRmVzROM05pQQ=="   ; pakai encoded di sini
+elastic_apm.service_name = "php74-staging"
+elastic_apm.environment = "staging"
+
+elastic_apm.log_level = "DEBUG"
+elastic_apm.log_file = "/var/log/elastic_apm.log"
+
+```
+
 ## Restart PHP-FPM:
 ```
 sudo systemctl restart php74-php-fpm
