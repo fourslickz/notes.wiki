@@ -1,6 +1,7 @@
 # =========================
 # Node1 (Production)
 # =========================
+```
 [mysqld]
 bind-address=0.0.0.0
 default_storage_engine=InnoDB
@@ -17,10 +18,12 @@ wsrep_cluster_address="gcomm://10.2.0.101,10.2.0.102,10.2.0.103"
 wsrep_node_name="node1"
 wsrep_node_address="10.2.0.101"
 wsrep_sst_method=rsync
+```
 
 # =========================
 # Node2
 # =========================
+```
 [mysqld]
 bind-address=0.0.0.0
 default_storage_engine=InnoDB
@@ -37,10 +40,11 @@ wsrep_cluster_address="gcomm://10.2.0.101,10.2.0.102,10.2.0.103"
 wsrep_node_name="node2"
 wsrep_node_address="10.2.0.102"
 wsrep_sst_method=rsync
-
+```
 # =========================
 # Node3
 # =========================
+```
 [mysqld]
 bind-address=0.0.0.0
 default_storage_engine=InnoDB
@@ -57,7 +61,9 @@ wsrep_cluster_address="gcomm://10.2.0.101,10.2.0.102,10.2.0.103"
 wsrep_node_name="node3"
 wsrep_node_address="10.2.0.103"
 wsrep_sst_method=rsync
+```
 
+## SCRIPT
 ```bash
 #!/bin/bash
 # ========================================
