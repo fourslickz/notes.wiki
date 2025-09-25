@@ -1,3 +1,71 @@
+## install galera
+```bash
+apt update
+apt install mariadb-server galera-4 rsync -y
+```
+## Konfigurasi Galera (di semua node)
+### Edit /etc/mysql/mariadb.conf.d/60-galera.cnf:
+### Node1 (10.0.0.11):
+```bash
+[mysqld]
+binlog_format=ROW
+default_storage_engine=InnoDB
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera settings
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+wsrep_cluster_name="my_galera_cluster"
+wsrep_cluster_address="gcomm://10.0.0.11,10.0.0.12,10.0.0.13"
+
+wsrep_node_address="10.0.0.11"
+wsrep_node_name="node1"
+
+wsrep_sst_method=rsync
+```
+### NODE-2
+```bash
+[mysqld]
+binlog_format=ROW
+default_storage_engine=InnoDB
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera settings
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+wsrep_cluster_name="my_galera_cluster"
+wsrep_cluster_address="gcomm://10.0.0.11,10.0.0.12,10.0.0.13"
+
+wsrep_node_address="10.0.0.12"
+wsrep_node_name="node2"
+
+wsrep_sst_method=rsync
+```
+
+## node-3
+```bash
+[mysqld]
+binlog_format=ROW
+default_storage_engine=InnoDB
+innodb_autoinc_lock_mode=2
+bind-address=0.0.0.0
+
+# Galera settings
+wsrep_on=ON
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+wsrep_cluster_name="my_galera_cluster"
+wsrep_cluster_address="gcomm://10.0.0.11,10.0.0.12,10.0.0.13"
+
+wsrep_node_address="10.0.0.13"
+wsrep_node_name="node3"
+
+wsrep_sst_method=rsync
+
+```
+***
+
 ## Install proxysql
 ```bash
 wget -O - 'https://repo.proxysql.com/ProxySQL/repo_pub_key' | apt-key add -
