@@ -64,6 +64,23 @@ wsrep_node_name="node3"
 wsrep_sst_method=rsync
 
 ```
+
+# 🚀 Jalankan cluster
+## 1. Bootstrap cluster di Node1:
+```bash
+galera_new_cluster
+```
+## 2. Start service di Node2 & Node3:
+```bash
+systemctl start mariadb
+```
+
+## 3. Cek status cluster (dari salah satu node):
+```bash
+SHOW STATUS LIKE 'wsrep_cluster_size';
+SHOW STATUS LIKE 'wsrep_cluster_status';
+```
+
 ***
 
 ## Install proxysql
