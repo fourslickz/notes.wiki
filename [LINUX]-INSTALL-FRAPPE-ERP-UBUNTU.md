@@ -41,6 +41,12 @@ bench --site erp-dbesto-be.ayosatu.my.id install-app ebmapp
 bench --site erp-dbesto-be.ayosatu.my.id migrate
 ```
 
+## Upgrade Python requirements
+```
+source env/bin/activate
+pip3 install -r ./apps/ebmapp/ebmapp/requirements.txt
+```
+
 ## Configure sites
 ```
 nano sites/erp-dbesto-be.ayosatu.my.id/site_config.json
