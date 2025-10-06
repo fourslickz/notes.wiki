@@ -15,11 +15,13 @@ apt install -y wget lsb-release ca-certificates apt-transport-https
 wget -O - https://repo.proxysql.com/ProxySQL/proxysql-3.0.x/repo_pub_key | sudo apt-key add -
 echo "deb https://repo.proxysql.com/ProxySQL/proxysql-3.0.x/$(lsb_release -sc)/ ./" | sudo tee /etc/apt/sources.list.d/proxysql.list
 apt update
-apt install proxysql
+apt install proxysql mariadb-client
 systemctl enable proxysql
+systemctl start proxysql
+systemctl status proxysql
 ```
 
-## INSTALL MARIADB-CLIENT
+## LOGIN INTO PROXYSQL CONSOLE
 ```
-apt install mariadb-client
+mysql -u admin -padmin -h 127.0.0.1 -P6032
 ```
