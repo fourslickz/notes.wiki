@@ -25,3 +25,11 @@ systemctl status proxysql
 ```
 mysql -u admin -padmin -h 127.0.0.1 -P6032
 ```
+
+## CHECK host on the table mysql_servers
+```
+MySQL [(none)]> select * from mysql_servers;
+Empty set (0.000 sec)
+
+MySQL [(none)]>
+``
