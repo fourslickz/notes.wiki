@@ -45,6 +45,7 @@ bench --site erp-dbesto-be.ayosatu.my.id migrate
 ```
 nano sites/erp-dbesto-be.ayosatu.my.id/site_config.json
 ```
+```
 {
  "db_name": "_881bf8e88aff5e17",
  "db_password": "UPsLZFJKCHUrDWQI",
