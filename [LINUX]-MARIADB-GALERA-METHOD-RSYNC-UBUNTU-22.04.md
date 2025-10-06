@@ -73,7 +73,7 @@ innodb_flush_log_at_trx_commit = 0
 ```
 mysql -u root -p -e "SHOW VARIABLES LIKE 'wsrep_provider';"
 mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_status';"
-mysql -u root -pninjazx6r -e "SHOW STATUS LIKE 'wsrep_cluster_size';"
-mysql -u root -pninjazx6r -e "SHOW VARIABLES LIKE 'wsrep_cluster_address';"
-mysql -u root -pninjazx6r -e "SHOW STATUS LIKE 'wsrep_local_state_comment';"
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_cluster_size';"
+mysql -u root -p -e "SHOW VARIABLES LIKE 'wsrep_cluster_address';"
+mysql -u root -p -e "SHOW STATUS LIKE 'wsrep_local_state_comment';"
 ```
