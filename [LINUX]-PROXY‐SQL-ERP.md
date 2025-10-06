@@ -41,3 +41,9 @@ INSERT INTO mysql_servers (hostgroup_id, hostname, port, max_connections) VALUES
 (20, '10.130.249.231', 3306, 1000),
 (20, '10.130.249.232', 3306, 1000);
 ```
+
+## INSERT CONFIG QUERY
+```
+INSERT INTO mysql_users (username, password, default_hostgroup, transaction_persistent)
+VALUES ('frappeadmin', 'your-password-db', 10, 1);
+```
