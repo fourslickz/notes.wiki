@@ -32,4 +32,12 @@ MySQL [(none)]> select * from mysql_servers;
 Empty set (0.000 sec)
 
 MySQL [(none)]>
-``
+```
+
+## INSERT CONFIG HOST DB
+```
+INSERT INTO mysql_servers (hostgroup_id, hostname, port, max_connections) VALUES
+(10, '10.130.249.230', 3306, 1000),
+(20, '10.130.249.231', 3306, 1000),
+(20, '10.130.249.232', 3306, 1000);
+```
