@@ -40,3 +40,22 @@ bench get-app git@github.com:IT-RIN-AYOSATU/ERP-DBESTO-FINANCE-APP.git --branch 
 bench --site erp-dbesto-be.ayosatu.my.id install-app ebmapp
 bench --site erp-dbesto-be.ayosatu.my.id migrate
 ```
+
+## Configure sites
+```
+nano sites/erp-dbesto-be.ayosatu.my.id/site_config.json
+```
+{
+ "db_name": "_881bf8e88aff5e17",
+ "db_password": "UPsLZFJKCHUrDWQI",
+ "db_type": "mariadb",
+ "allow_cors": ["http://localhost:5173", "https://fe-dbesto.ayosatu.my.id"]
+}
+```
+
+## Optional Setup
+```
+bench start
+bench setup nginx
+bench setup supervisor
+```
