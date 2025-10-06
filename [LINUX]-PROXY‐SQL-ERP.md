@@ -18,3 +18,8 @@ apt update
 apt install proxysql
 systemctl enable proxysql
 ```
+
+## INSTALL MARIADB-CLIENT
+```
+apt install mariadb-client
+```
