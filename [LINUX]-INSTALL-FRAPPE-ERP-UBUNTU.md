@@ -11,9 +11,14 @@ sudo apt install -y nodejs
 npm install --global yarn
 ```
 
-# Install bench
+## Install bench
 ```
 pip3 install frappe-bench
 bench init frappe-bench --frappe-branch version-15
 cd frappe-bench
+```
+
+## Check DB Connection
+```
+mysql -h 10.130.249.233 -P 6033 -u frappeadmin -p
 ```
