@@ -1,5 +1,17 @@
 # NODE-1
-## nano /etc/mysql/mariadb.conf.d/60-galera.cnf
+## Install package
+```
+apt install mariadb-server rsync
+```
+## Stop service mariadb
+```
+systemctl stop mariadb
+```
+## edit galera config
+```
+nano /etc/mysql/mariadb.conf.d/60-galera.cnf
+```
+
 ```
 #
 # * Galera-related settings
@@ -32,8 +44,14 @@ bind-address = 0.0.0.0
 wsrep_slave_threads = 1
 innodb_flush_log_at_trx_commit = 0
 ```
-## galera_new_cluster
-## systemctl status mariadb
+## Generate Galera Cluster
+```
+galera_new_cluster
+```
+## Check status mariadb
+```
+systemctl status mariadb
+```
 
 # NODE-2
 ## /etc/mysql/mariadb.conf.d/60-galera.cnf
