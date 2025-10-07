@@ -65,4 +65,7 @@ nano sites/erp-dbesto-be.ayosatu.my.id/site_config.json
 bench start
 bench setup nginx
 bench setup supervisor
+
+bench --site all clear-cache
+bench --site all migrate
 ```
