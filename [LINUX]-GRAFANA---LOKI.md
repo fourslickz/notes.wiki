@@ -8,7 +8,7 @@ docker plugin install grafana/loki-docker-driver:latest \
 ## ENV FILE
 ```
 APP_ENV=prod
-PORT=7173
+PORT=4000
 NAMESPACE=be
 SERVICE=be-chat
 CONTAINER_NAME=be-chat-prod
