@@ -8,7 +8,7 @@ sudo apt install -y python3-dev python3-setuptools python3-pip python3-venv git 
 ```
 curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
 sudo apt install -y nodejs
-npm install --global yarn
+sudo npm install --global yarn
 ```
 
 ## Install bench
