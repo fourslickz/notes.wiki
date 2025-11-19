@@ -4,7 +4,7 @@ INSTALL SONAME 'server_audit';
 ```
 ## 2. cek plugin
 ```
-SHOW PLUGINS LIKE 'server_audit';
+SELECT * FROM information_schema.PLUGINS WHERE PLUGIN_NAME='server_audit';
 ```
 ## 3. cek variable
 ```
