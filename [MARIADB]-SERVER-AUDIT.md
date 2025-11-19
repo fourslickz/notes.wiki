@@ -54,9 +54,10 @@ Opsi lain:
 SET GLOBAL server_audit_incl_users = 'backend,devops';
 ```
 
-## 7. lokasi log audit
+## 7. log audit
 ```
 SHOW GLOBAL VARIABLES LIKE 'server_audit_file_path';
+SET GLOBAL server_audit_file_rotations = 20;
 ```
 
 # CONFIG my.cnf
