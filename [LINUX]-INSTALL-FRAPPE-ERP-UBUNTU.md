@@ -25,8 +25,6 @@ mysql -h 10.130.249.233 -P 6033 -u frappeadmin -p
 
 ## Initialize project
 ```
-bench init frappe-bench --frappe-branch version-15
-
 bench new-site erp-dbesto-be.ayosatu.my.id \
   --db-host 10.130.249.233 \
   --db-port 6033 \
