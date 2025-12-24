@@ -67,3 +67,23 @@ bench setup supervisor
 bench --site all clear-cache
 bench --site all migrate
 ```
+
+## Install wkhtmltopdf
+```
+sudo apt update
+sudo apt install -y \
+  fontconfig \
+  libfreetype6 \
+  libjpeg-turbo8 \
+  libpng16-16 \
+  libxrender1 \
+  libxext6 \
+  xfonts-75dpi \
+  xfonts-base
+```
+
+```
+cd /tmp
+wget https://github.com/wkhtmltopdf/packaging/releases/download/0.12.6.1-2/wkhtmltox_0.12.6.1-2.jammy_amd64.deb
+sudo dpkg -i wkhtmltox_0.12.6.1-2.jammy_amd64.deb
+```
