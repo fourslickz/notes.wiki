@@ -26,3 +26,14 @@ aws s3 sync ./logs s3://ayo-satu-staging \
   --profile rin_stg \
   --endpoint-url https://sgp1.digitaloceanspaces.com
 ```
+
+## example
+```
+aws s3 cp revisi_pramuka_sample.xlsx s3://ayo-satu-staging/integrasi/docs/revisi_pramuka_sample.xlsx --profile rin_stg --endpoint-url https://sgp1.digitaloceanspaces.com --acl public-read
+aws s3 cp revisi_pramuka_sample.xlsx s3://tes/integrasi/docs/revisi_pramuka_sample.xlsx --profile rin_dev --endpoint-url https://sgp1.digitaloceanspaces.com --acl public-read
+aws s3 cp revisi_pramuka_sample.xlsx s3://ayosatu/integrasi/docs/revisi_pramuka_sample.xlsx --profile rin_prod --endpoint-url https://sgp1.digitaloceanspaces.com --acl public-read
+
+prod: https://ayosatu.sgp1.digitaloceanspaces.com/integrasi/docs/revisi_pramuka_sample.xlsx
+stg: https://ayo-satu-staging.sgp1.digitaloceanspaces.com/integrasi/docs/revisi_pramuka_sample.xlsx
+tes: https://ayo-satu-staging.sgp1.digitaloceanspaces.com/integrasi/docs/revisi_pramuka_sample.xlsx
+```
