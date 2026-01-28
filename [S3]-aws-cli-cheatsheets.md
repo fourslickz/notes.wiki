@@ -27,6 +27,13 @@ aws s3 sync ./logs s3://ayo-satu-staging \
   --endpoint-url https://sgp1.digitaloceanspaces.com
 ```
 
+## sync between bucket
+```
+aws s3 sync s3://tes/ayosiswa/ s3://ayo-satu-staging/ayosiswa/ \
+  --endpoint-url https://sgp1.digitaloceanspaces.com \
+  --profile rin_dev
+```
+
 ## example
 ```
 aws s3 cp revisi_pramuka_sample.xlsx s3://ayo-satu-staging/integrasi/docs/revisi_pramuka_sample.xlsx --profile rin_stg --endpoint-url https://sgp1.digitaloceanspaces.com --acl public-read
