@@ -29,7 +29,20 @@ aws s3 sync ./logs s3://ayo-satu-staging \
 
 ## sync between bucket
 ```
-aws s3 sync s3://tes/ayosiswa/ s3://ayo-satu-staging/ayosiswa/ \
+aws s3 sync s3://tes/ayobelajar/ s3://ayo-satu-staging/ayobelajar/ \
+  --endpoint-url https://sgp1.digitaloceanspaces.com \
+  --profile rin_dev \
+  --acl public-read
+```
+
+## change permission
+```
+aws s3 cp \
+  s3://ayo-satu-staging/ayosiswa/ \
+  s3://ayo-satu-staging/ayosiswa/ \
+  --recursive \
+  --acl public-read \
+  --metadata-directive REPLACE \
   --endpoint-url https://sgp1.digitaloceanspaces.com \
   --profile rin_dev
 ```
