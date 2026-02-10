@@ -47,6 +47,32 @@ aws s3 cp \
   --profile rin_dev
 ```
 
+## move
+```
+aws s3 mv \
+  s3://xorixgroup-dev/assets/categories/ \
+  s3://xorixgroup-dev/categories/ \
+  --exclude "*" \
+  --include "*.png" \
+  --recursive \
+  --acl public-read \
+  --profile xorix \
+  --endpoint-url https://nos.wjv-1.neo.id     
+```
+
+## copy
+```  
+aws s3 cp \
+  s3://xorixgroup-dev/banners/ \
+  s3://xorixgroup-dev/banners/ \
+  --recursive \
+  --acl public-read \
+  --metadata-directive REPLACE \
+  --endpoint-url https://nos.wjv-1.neo.id \
+  --profile xorix \
+  --no-verify-ssl  
+```
+
 ## example
 ```
 aws s3 cp revisi_pramuka_sample.xlsx s3://ayo-satu-staging/integrasi/docs/revisi_pramuka_sample.xlsx --profile rin_stg --endpoint-url https://sgp1.digitaloceanspaces.com --acl public-read
