@@ -47,6 +47,21 @@ aws s3 cp \
   --profile rin_dev
 ```
 
+## ls only in path
+```
+aws s3 ls s3://xorixgroup-dev/assets/ \
+  --profile xorix \
+  --endpoint-url https://nos.wjv-1.neo.id
+```
+
+## ls recursive
+```  
+aws s3 ls s3://xorixgroup-dev/assets/ \
+  --recursive \
+  --profile xorix \
+  --endpoint-url https://nos.wjv-1.neo.id    
+```
+
 ## move
 ```
 aws s3 mv \
