@@ -75,7 +75,7 @@ aws s3 mv \
   --endpoint-url https://nos.wjv-1.neo.id     
 ```
 
-## copy
+## copy directory
 ```  
 aws s3 cp \
   s3://xorixgroup-dev/banners/ \
@@ -88,6 +88,17 @@ aws s3 cp \
   --no-verify-ssl  
 ```
 
+## copy single file
+```
+aws s3 cp \
+  ./brriva.png \
+  s3://xorixgroup-dev/assets/ \
+  --acl public-read \
+  --metadata-directive REPLACE \
+  --endpoint-url https://nos.wjv-1.neo.id \
+  --profile xorix \
+  --no-verify-ssl
+```
 ## example
 ```
 aws s3 cp revisi_pramuka_sample.xlsx s3://ayo-satu-staging/integrasi/docs/revisi_pramuka_sample.xlsx --profile rin_stg --endpoint-url https://sgp1.digitaloceanspaces.com --acl public-read
