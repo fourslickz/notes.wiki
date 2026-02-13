@@ -48,3 +48,34 @@ WHERE firebaseUID IS NOT NULL
 GROUP BY DATE(created_at)
 ORDER BY tanggal DESC;
 ```
+
+## QUERY GROWTH USER BETWEEN DATE
+```
+$data = Profile::raw(function ($collection) {
+    return $collection->aggregate([
+        [
+            '$match' => [
+                'created_at' => [
+                    '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime('2026-01-30 00:00:00') * 1000),
+                    '$lt'  => new \MongoDB\BSON\UTCDateTime(strtotime('2026-02-13 00:00:00') * 1000),
+                ]
+            ]
+        ],
+        [
+            '$group' => [
+                '_id' => [
+                    '$dateToString' => [
+                        'format' => '%Y-%m-%d',
+                        'date' => '$created_at',
+                        'timezone' => 'Asia/Jakarta'
+                    ]
+                ],
+                'total_profile' => ['$sum' => 1]
+            ]
+        ],
+        [
+            '$sort' => ['_id' => 1]
+        ]
+    ]);
+});
+```
