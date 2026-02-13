@@ -35,7 +35,7 @@ FROM log_user_login
 WHERE firebaseUID IS NOT NULL
   AND created_at >= DATE_SUB(NOW(), INTERVAL 1 MONTH)
 GROUP BY DATE(created_at)
-ORDER BY tanggal ASC;
+ORDER BY tanggal DESC;
 ```
 ## IN A MONTH
 ```
@@ -46,5 +46,5 @@ FROM log_user_login
 WHERE firebaseUID IS NOT NULL
   AND created_at >= DATE_FORMAT(NOW(), '%Y-%m-01')
 GROUP BY DATE(created_at)
-ORDER BY tanggal ASC;
+ORDER BY tanggal DESC;
 ```
