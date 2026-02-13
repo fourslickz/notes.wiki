@@ -56,8 +56,8 @@ $data = Profile::raw(function ($collection) {
         [
             '$match' => [
                 'created_at' => [
-                    '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime('2026-01-30 00:00:00') * 1000),
-                    '$lt'  => new \MongoDB\BSON\UTCDateTime(strtotime('2026-02-13 00:00:00') * 1000),
+                    '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime('2026-02-01 00:00:00 UTC') * 1000),
+                    '$lt'  => new \MongoDB\BSON\UTCDateTime(strtotime('2026-02-13 00:00:00 UTC') * 1000),
                 ]
             ]
         ],
@@ -70,11 +70,18 @@ $data = Profile::raw(function ($collection) {
                         'timezone' => 'Asia/Jakarta'
                     ]
                 ],
-                'total_profile' => ['$sum' => 1]
+                'total' => ['$sum' => 1]
             ]
         ],
         [
-            '$sort' => ['_id' => 1]
+            '$project' => [
+                '_id' => 0,
+                'tanggal' => '$_id',
+                'total' => 1
+            ]
+        ],
+        [
+            '$sort' => ['tanggal' => 1]
         ]
     ]);
 });
