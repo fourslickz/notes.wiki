@@ -40,3 +40,8 @@ setup GitHub Webhook → Jenkins
 ```
 https://jenkins.domainkamu.com/github-webhook/
 ```
+# 4. Tambahkan plugin ssh agent pada jenkins
+Manage Jenkins
+* Plugins
+* Available plugins
+* Cari: SSH Agent
