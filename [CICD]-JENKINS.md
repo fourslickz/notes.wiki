@@ -8,7 +8,7 @@ docker exec -it jenkins bash
 ssh-keygen -t ed25519 -C "jenkins@github" -f /var/jenkins_home/.ssh/id_ed25519
 ```
 
-# 2. Register SSH key ke Github 
+# 2. Register SSH key PUBLIC ke Github 
 ## setup keys
 ```
 GitHub → Settings → SSH and GPG keys
@@ -19,7 +19,7 @@ Add new SSH key
 ssh -T git@github.com
 ```
 
-# Tambahkan SSH Key ke Jenkins Credentials
+# Tambahkan SSH Key PRIVATE ke Jenkins Credentials
 Manage Jenkins → Credentials → Global → Add Credentials
 
 * Kind: **SSH Username with private key**
