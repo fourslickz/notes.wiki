@@ -29,8 +29,8 @@ Manage Jenkins → Credentials → Global → Add Credentials
 ```
 cat /var/jenkins_home/.ssh/id_ed25519
 ```
-ID: github-ssh
-Description: GitHub SSH Jenkins
+* ID: github-ssh
+* Description: GitHub SSH Jenkins
 
 # 3. Webhook
 setup GitHub Webhook → Jenkins
