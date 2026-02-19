@@ -10,9 +10,10 @@ ssh-keygen -t ed25519 -C "jenkins@github" -f /var/jenkins_home/.ssh/id_ed25519
 
 # 2. Register SSH key PUBLIC ke Github 
 ## setup keys
+* GitHub → Settings → SSH and GPG keys
+* Add new SSH key
 ```
-GitHub → Settings → SSH and GPG keys
-Add new SSH key
+cat /var/jenkins_home/.ssh/id_ed25519.pub
 ```
 ## validate key
 ```
