@@ -46,7 +46,7 @@ FROM log_user_login
 WHERE firebaseUID IS NOT NULL
   AND created_at >= DATE_FORMAT(NOW(), '%Y-%m-01')
 GROUP BY DATE(created_at)
-ORDER BY tanggal DESC;
+ORDER BY tanggal ASC;
 ```
 
 ## QUERY GROWTH USER BETWEEN DATE
