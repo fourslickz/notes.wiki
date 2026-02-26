@@ -86,3 +86,45 @@ $data = Profile::raw(function ($collection) {
     ]);
 });
 ```
+
+## FIND NEW MEMBER FROM KWARDA & KWARCAB
+```
+$data = Profile::raw(function ($collection) {
+    return $collection->aggregate([
+        [
+            '$match' => [
+                'kwarda' => 'JAWA TIMUR',
+                'kwarcab' => [
+                    '$regex' => 'KAB. BOJONEGORO',
+                    '$options' => 'i'
+                ],
+                'created_at' => [
+                    '$gte' => new \MongoDB\BSON\UTCDateTime(
+                        strtotime('2026-02-17 00:00:00 UTC') * 1000
+                    )
+                ]
+            ]
+        ],
+        [
+            '$count' => 'total'
+        ]
+    ]);
+});
+
+$data = Profile::raw(function ($collection) {
+    return $collection->aggregate([
+        [
+            '$match' => [
+                'kwarda' => 'JAWA TIMUR',
+                'kwarcab' => [
+                    '$regex' => 'KAB. BOJONEGORO',
+                    '$options' => 'i'
+                ],
+            ]
+        ],
+        [
+            '$count' => 'total'
+        ]
+    ]);
+});
+```
