@@ -47,3 +47,14 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO ms_auth_user;
 ALTER DEFAULT PRIVILEGES IN SCHEMA ms_auth
 GRANT USAGE ON SEQUENCES TO ms_auth_user;
 ```
+
+***
+## SHORTCUT
+```
+CREATE DATABASE pramuka_gamification_db_dev;
+CREATE USER pramuka_gamification_user WITH ENCRYPTED PASSWORD 'XXXXXXXX';
+GRANT CONNECT ON DATABASE pramuka_gamification_db_dev TO pramuka_gamification_user;
+\c pramuka_gamification_db_dev
+CREATE SCHEMA pramuka_gamification_db_dev AUTHORIZATION pramuka_gamification_user;
+ALTER ROLE pramuka_gamification_user SET search_path TO pramuka_gamification_db_dev;
+```
