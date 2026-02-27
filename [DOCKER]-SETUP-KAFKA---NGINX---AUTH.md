@@ -76,13 +76,26 @@ sudo chown -R 1000:1000 /opt/docker/kafka
 
 ## Nginx
 ```
-location / {
-    proxy_pass http://127.0.0.1:3088/;
-    auth_basic "Restricted";
-    auth_basic_user_file /etc/nginx/.htpasswd;
+server {
+    listen 443 ssl;
+    server_name kafka.yourdomain.com;
+
+    ssl_certificate /etc/letsencrypt/live/kafka.yourdomain.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/kafka.yourdomain.com/privkey.pem;
+
+    location / {
+        proxy_pass http://127.0.0.1:3088;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+
+        auth_basic "Restricted Access";
+        auth_basic_user_file /etc/nginx/.htpasswd;
+    }
 }
 ```
 ## Create auth
 ```
+sudo apt install apache2-utils   
+sudo htpasswd -c /etc/nginx/.htpasswd admin
 htpasswd -c /etc/nginx/.htpasswd admin
 ```
