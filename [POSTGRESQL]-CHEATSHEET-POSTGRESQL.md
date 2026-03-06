@@ -47,6 +47,10 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON TABLES TO ms_auth_user;
 ALTER DEFAULT PRIVILEGES IN SCHEMA ms_auth
 GRANT USAGE ON SEQUENCES TO ms_auth_user;
 ```
+## STEP 10 — Set CREATEDB Privileges (Penting!)
+```
+ALTER USER pramuka_gamification_user CREATEDB;
+```
 
 ***
 ## SHORTCUT
