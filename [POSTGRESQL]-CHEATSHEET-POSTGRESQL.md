@@ -57,4 +57,5 @@ GRANT CONNECT ON DATABASE pramuka_gamification_db_dev TO pramuka_gamification_us
 \c pramuka_gamification_db_dev
 CREATE SCHEMA pramuka_gamification_db_dev AUTHORIZATION pramuka_gamification_user;
 ALTER ROLE pramuka_gamification_user SET search_path TO pramuka_gamification_db_dev;
+ALTER SCHEMA pramuka_gamification_db_dev OWNER TO pramuka_gamification_user;
 ```
