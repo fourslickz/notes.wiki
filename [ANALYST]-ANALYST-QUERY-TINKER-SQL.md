@@ -128,3 +128,53 @@ $data = Profile::raw(function ($collection) {
     ]);
 });
 ```
+## MULTI KWARCAB
+```
+$date = new \MongoDB\BSON\UTCDateTime(
+    strtotime('2026-03-01 00:00:00 UTC') * 1000
+);
+
+$kwarcabList = [
+    'BANYUWANGI',
+    'MADIUN',
+    'GRESIK',
+    'PONOROGO',
+    'KOTA SURABAYA',
+    'KAB. SIDOARJO',
+    'KAB. BOJONEGORO'
+];
+
+$data = Profile::raw(function ($collection) use ($date, $kwarcabList) {
+    return $collection->aggregate([
+        [
+            '$match' => [
+                'kwarda' => 'JAWA TIMUR',
+                'kwarcab' => [
+                    '$in' => $kwarcabList
+                ],
+                'created_at' => [
+                    '$gte' => $date
+                ]
+            ]
+        ],
+        [
+            '$group' => [
+                '_id' => '$kwarcab',
+                'total' => ['$sum' => 1]
+            ]
+        ],
+        [
+            '$project' => [
+                '_id' => 0,
+                'kwarcab' => '$_id',
+                'total' => 1
+            ]
+        ],
+        [
+            '$sort' => [
+                'kwarcab' => 1
+            ]
+        ]
+    ]);
+});
+```
