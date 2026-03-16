@@ -63,3 +63,17 @@ CREATE SCHEMA pramuka_gamification_db_dev AUTHORIZATION pramuka_gamification_use
 ALTER ROLE pramuka_gamification_user SET search_path TO pramuka_gamification_db_dev;
 ALTER SCHEMA pramuka_gamification_db_dev OWNER TO pramuka_gamification_user;
 ```
+## read only user
+```
+CREATE USER ferdi WITH PASSWORD 'password';
+
+GRANT CONNECT ON DATABASE pramuka_gamification_db_prod TO ferdi;
+\c pramuka_gamification_db_prod
+
+GRANT USAGE ON SCHEMA public TO ferdi;
+GRANT CREATE ON SCHEMA public TO ferdi;
+
+GRANT SELECT, UPDATE ON ALL TABLES IN SCHEMA public TO ferdi;
+ALTER DEFAULT PRIVILEGES IN SCHEMA public
+GRANT SELECT, UPDATE ON TABLES TO ferdi;
+```
