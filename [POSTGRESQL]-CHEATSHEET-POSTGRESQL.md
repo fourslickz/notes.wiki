@@ -77,3 +77,23 @@ GRANT SELECT, UPDATE ON ALL TABLES IN SCHEMA public TO ferdi;
 ALTER DEFAULT PRIVILEGES IN SCHEMA public
 GRANT SELECT, UPDATE ON TABLES TO ferdi;
 ```
+
+***
+
+## SELECT DB & CHECK SCHEMA
+```
+\c pramuka_gamification_db_prod
+\dn
+```
+## SET PRIVILEGE
+```
+GRANT USAGE ON SCHEMA pramuka_gamification_db_prod TO ferdi;
+GRANT SELECT, UPDATE ON ALL TABLES IN SCHEMA pramuka_gamification_db_prod TO ferdi
+ALTER DEFAULT PRIVILEGES IN SCHEMA pramuka_gamification_db_prod
+```
+## CHECK PRIVILEGE
+```
+SELECT grantee, table_schema, table_name, privilege_type
+FROM information_schema.table_privileges
+WHERE grantee = 'ferdi';
+```
