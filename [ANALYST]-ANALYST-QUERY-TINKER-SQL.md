@@ -178,3 +178,57 @@ $data = Profile::raw(function ($collection) use ($date, $kwarcabList) {
     ]);
 });
 ```
+## GROUP GOL PRAMUKA
+```
+$data = Profile::raw(function ($collection) use ($date, $kwarcabList) {
+    return $collection->aggregate([
+        [
+            '$match' => [
+                'kwarda' => 'JAWA TENGAH',
+                'kwarcab' => [
+                    '$in' => $kwarcabList
+                ],
+                'created_at' => [
+                    '$gte' => $date
+                ]
+            ]
+        ],
+        [
+            '$group' => [
+                '_id' => [
+                    'kwarcab' => '$kwarcab',
+                    'golPramuka' => '$golPramuka'
+                ],
+                'total' => ['$sum' => 1]
+            ]
+        ],
+        [
+            '$group' => [
+                '_id' => '$_id.kwarcab',
+                'golPramuka' => [
+                    '$push' => [
+                        'golPramuka' => '$_id.golPramuka',
+                        'total' => '$total'
+                    ]
+                ],
+                'total' => [
+                    '$sum' => '$total'
+                ]
+            ]
+        ],
+        [
+            '$project' => [
+                '_id' => 0,
+                'kwarcab' => '$_id',
+                'total' => 1,
+                'golPramuka' => 1
+            ]
+        ],
+        [
+            '$sort' => [
+                'kwarcab' => 1
+            ]
+        ]
+    ]);
+});
+```
