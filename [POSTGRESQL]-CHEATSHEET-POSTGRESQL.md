@@ -89,3 +89,15 @@ SELECT grantee, table_schema, table_name, privilege_type
 FROM information_schema.table_privileges
 WHERE grantee = 'ferdi';
 ```
+
+***
+# POSTGRE COMMAND IN DOCKER
+## CONSOLE
+```
+docker exec -it db-postgres psql -U postgres
+```
+## IMPORT
+```
+docker exec -i db-postgres psql -U postgres -d spam_db < ./spam_db_2026-03-27.sql
+```
+
