@@ -232,3 +232,103 @@ $data = Profile::raw(function ($collection) use ($date, $kwarcabList) {
     ]);
 });
 ```
+
+## FILTERED
+```
+$data = Profile::raw(function ($collection) use ($date, $kwarcabList) {
+    return $collection->aggregate([
+        [
+            '$match' => [
+                'kwarda' => 'JAWA TENGAH',
+                'kwarcab' => [
+                    '$in' => $kwarcabList
+                ],
+                'created_at' => [
+                    '$gte' => $date
+                ]
+            ]
+        ],
+        [
+            '$group' => [
+                '_id' => '$kwarcab',
+
+                'total' => ['$sum' => 1],
+
+                'siaga' => [
+                    '$sum' => [
+                        '$cond' => [
+                            ['$eq' => ['$golPramuka', 'Siaga']],
+                            1,
+                            0
+                        ]
+                    ]
+                ],
+
+                'penggalang' => [
+                    '$sum' => [
+                        '$cond' => [
+                            ['$eq' => ['$golPramuka', 'Penggalang']],
+                            1,
+                            0
+                        ]
+                    ]
+                ],
+
+                'penegak' => [
+                    '$sum' => [
+                        '$cond' => [
+                            ['$eq' => ['$golPramuka', 'Penegak']],
+                            1,
+                            0
+                        ]
+                    ]
+                ],
+
+                'pandega' => [
+                    '$sum' => [
+                        '$cond' => [
+                            ['$eq' => ['$golPramuka', 'Pandega']],
+                            1,
+                            0
+                        ]
+                    ]
+                ],
+
+                'pembina' => [
+                    '$sum' => [
+                        '$cond' => [
+                            [
+                                '$not' => [
+                                    '$in' => [
+                                        '$golPramuka',
+                                        ['Siaga', 'Penggalang', 'Penegak', 'Pandega']
+                                    ]
+                                ]
+                            ],
+                            1,
+                            0
+                        ]
+                    ]
+                ],
+            ]
+        ],
+        [
+            '$project' => [
+                '_id' => 0,
+                'kwarcab' => '$_id',
+                'total' => 1,
+                'siaga' => 1,
+                'penggalang' => 1,
+                'penegak' => 1,
+                'pandega' => 1,
+                'pembina' => 1,
+            ]
+        ],
+        [
+            '$sort' => [
+                'kwarcab' => 1
+            ]
+        ]
+    ]);
+});
+```
