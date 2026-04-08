@@ -63,6 +63,20 @@ CREATE SCHEMA pramuka_gamification_db_dev AUTHORIZATION pramuka_gamification_use
 ALTER ROLE pramuka_gamification_user SET search_path TO pramuka_gamification_db_dev;
 ALTER SCHEMA pramuka_gamification_db_dev OWNER TO pramuka_gamification_user;
 ```
+## CHANGE AS OWNER
+```
+root@56580ac3e1d7:/# su - postgres
+postgres@56580ac3e1d7:~$ psql
+psql (15.15 (Debian 15.15-1.pgdg13+1))
+Type "help" for help.
+
+postgres=# \c pramuka_gamification_db_dev
+You are now connected to database "pramuka_gamification_db_dev" as user "postgres".
+pramuka_gamification_db_dev=# ALTER DATABASE pramuka_gamification_db_dev OWNER TO pramuka_gamification_user;
+ALTER DATABASE
+pramuka_gamification_db_dev=#
+```
+
 ## READ ONLY USER
 ```
 CREATE USER ferdi WITH PASSWORD 'password';
