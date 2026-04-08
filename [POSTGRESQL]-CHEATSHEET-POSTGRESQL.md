@@ -103,7 +103,43 @@ SELECT grantee, table_schema, table_name, privilege_type
 FROM information_schema.table_privileges
 WHERE grantee = 'ferdi';
 ```
+***
+# FOR DEPLOYMENT
+```
+-- 1. Create database
+CREATE DATABASE pramuka_gamification_db_dev;
 
+-- 2. Create user
+CREATE USER pramuka_gamification_user WITH ENCRYPTED PASSWORD 'XXXXXXXX';
+
+-- 3. Grant basic access ke database
+GRANT CONNECT ON DATABASE pramuka_gamification_db_dev TO pramuka_gamification_user;
+
+-- (optional tapi bagus untuk fleksibilitas Prisma)
+GRANT CREATE ON DATABASE pramuka_gamification_db_dev TO pramuka_gamification_user;
+
+-- 4. Masuk ke database
+\c pramuka_gamification_db_dev
+
+-- 5. Create schema khusus
+CREATE SCHEMA pramuka_gamification_db_dev AUTHORIZATION pramuka_gamification_user;
+
+-- 6. Pastikan user bisa pakai & create object di schema
+GRANT USAGE, CREATE ON SCHEMA pramuka_gamification_db_dev TO pramuka_gamification_user;
+
+-- 7. Set default schema (biar gak fallback ke public)
+ALTER ROLE pramuka_gamification_user SET search_path TO pramuka_gamification_db_dev;
+
+-- 8. Pastikan ownership (redundan tapi aman)
+ALTER SCHEMA pramuka_gamification_db_dev OWNER TO pramuka_gamification_user;
+
+-- 9. Default privileges (PENTING untuk migration berikutnya)
+ALTER DEFAULT PRIVILEGES IN SCHEMA pramuka_gamification_db_dev
+GRANT ALL ON TABLES TO pramuka_gamification_user;
+
+ALTER DEFAULT PRIVILEGES IN SCHEMA pramuka_gamification_db_dev
+GRANT ALL ON SEQUENCES TO pramuka_gamification_user;
+```
 ***
 # POSTGRE COMMAND IN DOCKER
 ## CONSOLE
