@@ -111,7 +111,17 @@ spec:
 
 ***
 # CONFIG
-## 1. custom resources
+## NameSpaces
+```
+1. ayo-pramuka
+2. cert-manager
+3. default
+4. envoy-gateway-system
+5. kube-node-lease
+6. kube-public
+7. kube-system
+```
+## Custom Resources
 gateway.networking.k8s.io -> HTTPRoute
 ```
 apiVersion: gateway.networking.k8s.io/v1
