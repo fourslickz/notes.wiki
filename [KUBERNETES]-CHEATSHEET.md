@@ -110,6 +110,169 @@ spec:
 -   Rolling update wajib
 
 ***
+# CONFIG
+## 1. custom resources
+gateway.networking.k8s.io -> HTTPRoute
+```
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    kubectl.kubernetes.io/last-applied-configuration: >
+      {"apiVersion":"gateway.networking.k8s.io/v1","kind":"HTTPRoute","metadata":{"annotations":{"cert-manager.io/cluster-issuer":"letsencrypt","kubernetes.io/tls-acme":"true"},"name":"ayo-pramuka-production","namespace":"ayo-pramuka"},"spec":{"hostnames":["v2.ayopramuka-kwarnas.id"],"parentRefs":[{"name":"gateway","namespace":"envoy-gateway-system"}],"rules":[{"backendRefs":[{"kind":"Service","name":"ayo-pramuka-vue-service","port":80}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/"}}],"timeouts":{"request":"600s"}},{"backendRefs":[{"kind":"Service","name":"ayo-pramuka-dkn-vue-service","port":80}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/dewan-kerja"}}],"timeouts":{"request":"600s"}},{"backendRefs":[{"kind":"Service","name":"ayo-pramuka-kegiatan-vue-service","port":80}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/kegiatan-pramuka"}}],"timeouts":{"request":"600s"}},{"backendRefs":[{"kind":"Service","name":"ayo-pramuka-pendataan-vue-service","port":80}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/dokumen"}}],"timeouts":{"request":"600s"}},{"backendRefs":[{"kind":"Service","name":"ayo-pramuka-auth-vue-service","port":3000}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/jelajah"}}],"timeouts":{"request":"600s"}},{"backendRefs":[{"kind":"Service","name":"ayo-pramuka-auth-vue-service","port":3000}],"filters":[{"type":"URLRewrite","urlRewrite":{"path":{"replacePrefixMatch":"/auth/signin","type":"ReplacePrefixMatch"}}}],"matches":[{"path":{"type":"PathPrefix","value":"/auth/signin"}}],"timeouts":{"request":"600s"}}]}}
+    kubernetes.io/tls-acme: 'true'
+  creationTimestamp: '2026-04-07T01:53:23Z'
+  generation: 1
+  name: ayo-pramuka-production
+  namespace: ayo-pramuka
+  resourceVersion: '3195584'
+  uid: fa350146-bc01-4489-9215-de9396be93f5
+  selfLink: >-
+    /apis/gateway.networking.k8s.io/v1/namespaces/ayo-pramuka/httproutes/ayo-pramuka-production
+status:
+  parents:
+    - conditions:
+        - lastTransitionTime: '2026-04-15T13:50:58Z'
+          message: Route is accepted
+          observedGeneration: 1
+          reason: Accepted
+          status: 'True'
+          type: Accepted
+        - lastTransitionTime: '2026-04-15T13:50:58Z'
+          message: >-
+            Failed to process route rule 3 backendRef 0: service
+            ayo-pramuka/ayo-pramuka-pendataan-vue-service not found.
+          observedGeneration: 1
+          reason: BackendNotFound
+          status: 'False'
+          type: ResolvedRefs
+      controllerName: gateway.envoyproxy.io/gatewayclass-controller
+      parentRef:
+        group: gateway.networking.k8s.io
+        kind: Gateway
+        name: gateway
+        namespace: envoy-gateway-system
+spec:
+  hostnames:
+    - v2.ayopramuka-kwarnas.id
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: gateway
+      namespace: envoy-gateway-system
+  rules:
+    - backendRefs:
+        - group: ''
+          kind: Service
+          name: ayo-pramuka-vue-service
+          port: 80
+          weight: 1
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              replacePrefixMatch: /
+              type: ReplacePrefixMatch
+      matches:
+        - path:
+            type: PathPrefix
+            value: /
+      timeouts:
+        request: 600s
+    - backendRefs:
+        - group: ''
+          kind: Service
+          name: ayo-pramuka-dkn-vue-service
+          port: 80
+          weight: 1
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              replacePrefixMatch: /
+              type: ReplacePrefixMatch
+      matches:
+        - path:
+            type: PathPrefix
+            value: /dewan-kerja
+      timeouts:
+        request: 600s
+    - backendRefs:
+        - group: ''
+          kind: Service
+          name: ayo-pramuka-kegiatan-vue-service
+          port: 80
+          weight: 1
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              replacePrefixMatch: /
+              type: ReplacePrefixMatch
+      matches:
+        - path:
+            type: PathPrefix
+            value: /kegiatan-pramuka
+      timeouts:
+        request: 600s
+    - backendRefs:
+        - group: ''
+          kind: Service
+          name: ayo-pramuka-pendataan-vue-service
+          port: 80
+          weight: 1
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              replacePrefixMatch: /
+              type: ReplacePrefixMatch
+      matches:
+        - path:
+            type: PathPrefix
+            value: /dokumen
+      timeouts:
+        request: 600s
+    - backendRefs:
+        - group: ''
+          kind: Service
+          name: ayo-pramuka-auth-vue-service
+          port: 3000
+          weight: 1
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              replacePrefixMatch: /
+              type: ReplacePrefixMatch
+      matches:
+        - path:
+            type: PathPrefix
+            value: /jelajah
+      timeouts:
+        request: 600s
+    - backendRefs:
+        - group: ''
+          kind: Service
+          name: ayo-pramuka-auth-vue-service
+          port: 3000
+          weight: 1
+      filters:
+        - type: URLRewrite
+          urlRewrite:
+            path:
+              replacePrefixMatch: /auth/signin
+              type: ReplacePrefixMatch
+      matches:
+        - path:
+            type: PathPrefix
+            value: /auth/signin
+      timeouts:
+        request: 600s
+```
+***
+# TROUBLESHOOTING
 ```
 kubectl get svc -n ayopramuka
 kubectl get httproute -n ayopramuka
