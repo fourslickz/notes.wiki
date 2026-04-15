@@ -121,7 +121,6 @@ kubectl delete svc ayo-pramuka-service-gamification -n ayopramuka
 kubectl get endpoints ayo-pramuka-gamification-service -n ayopramuka
 kubectl get svc ayo-pramuka-gamification-service -n ayopramuka -o yaml
 kubectl get pod -n ayopramuka --show-labels | grep gamification
-kubectl get pod -n ayopramuka --show-labels | giat
 kubectl get pod -n ayopramuka --show-labels | grep giat
 kubectl edit svc ayo-pramuka-giat-service -n ayopramuka
 kubectl edit svc ayo-pramuka-gamification-service -n ayopramuka
