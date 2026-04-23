@@ -151,3 +151,17 @@ docker exec -it db-postgres psql -U postgres
 docker exec -i db-postgres psql -U postgres -d spam_db < ./spam_db_2026-03-27.sql
 ```
 
+***
+## ADD USER WITH GRANT SELECT INSERT UPDATE
+```
+CREATE USER putra WITH PASSWORD '9wS6t0Jh0hhl';
+GRANT CONNECT ON DATABASE ayomuslim_ideas_db_dev TO putra;
+\c ayomuslim_ideas_db_dev
+GRANT USAGE ON SCHEMA ayomuslim_ideas_db_dev TO putra;
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA ayomuslim_ideas_db_dev TO putra;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ayomuslim_ideas_db_dev TO putra;
+ALTER DEFAULT PRIVILEGES FOR ROLE ayomuslim_ideas_user IN SCHEMA ayomuslim_ideas_db_dev GRANT SELECT, INSERT, UPDATE ON TABLES TO putra;
+ALTER DEFAULT PRIVILEGES FOR ROLE ayomuslim_ideas_user IN SCHEMA ayomuslim_ideas_db_dev GRANT USAGE, SELECT ON SEQUENCES TO putra;
+
+SELECT grantee, table_schema, table_name, privilege_type FROM information_schema.role_table_grants WHERE grantee = 'putra';
+```
