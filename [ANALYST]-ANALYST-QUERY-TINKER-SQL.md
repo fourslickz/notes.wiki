@@ -355,5 +355,5 @@ $data = Profile::raw(function ($collection) use ($startDate, $endDate, $kwarcabL
             ]
         ]
     ]);
-});
+})->toJson();
 ```
