@@ -236,12 +236,14 @@ $data = Profile::raw(function ($collection) use ($date, $kwarcabList) {
 ## FILTERED
 ```
 $startDate = new \MongoDB\BSON\UTCDateTime(
-    strtotime('2026-03-01 00:00:00 UTC') * 1000
+    strtotime(date('Y-m-01 00:00:00')) * 1000
 );
 
 $endDate = new \MongoDB\BSON\UTCDateTime(
-    strtotime('2026-03-31 00:00:00 UTC') * 1000
+    strtotime(date('Y-m-t 23:59:59')) * 1000
 );
+
+$kwarda = 'JAWA BARAT';
 
 $kwarcabList = [
 'KAB. LEBAK',
@@ -259,11 +261,11 @@ $kwarcabList = [
 'KOTA JAKARTA BARAT'
 ];
 
-$data = Profile::raw(function ($collection) use ($startDate, $endDate, $kwarcabList) {
+$data = Profile::raw(function ($collection) use ($startDate, $endDate, $kwarda, $kwarcabList) {
     return $collection->aggregate([
         [
             '$match' => [
-                'kwarda' => 'JAWA BARAT',
+                'kwarda' => $kwarda,
                 'kwarcab' => [
                     '$in' => $kwarcabList
                 ],
