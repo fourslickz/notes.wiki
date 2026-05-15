@@ -1,3 +1,18 @@
+# ARCHITECTURE
+```
+Internet
+   ↓
+Envoy Gateway
+   ↓
+HTTPRoute
+   ↓
+Service nginx
+   ↓
+Pod nginx
+```
+
+***
+
 ## curl https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
 ```
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
