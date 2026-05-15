@@ -115,3 +115,12 @@ kube-system            local-path-provisioner-7677785564-k8ml9                  
 kube-system            metrics-server-7cbbc464f4-ptmvk                            1/1     Running     0          4d8h
 kube-system            svclb-envoy-default-main-gateway-0c7e158b-61ffc339-hdsdj   1/1     Running     0          2m46s
 ```
+## kubectl get svc -A
+```
+NAMESPACE              NAME                                  TYPE           CLUSTER-IP      EXTERNAL-IP      PORT(S)                                            AGE
+default                kubernetes                            ClusterIP      10.43.0.1       <none>           443/TCP                                            4d8h
+envoy-gateway-system   envoy-default-main-gateway-0c7e158b   LoadBalancer   10.43.252.92    103.196.155.38   80:30857/TCP                                       3m48s
+envoy-gateway-system   envoy-gateway                         ClusterIP      10.43.95.2      <none>           18000/TCP,18001/TCP,18002/TCP,19001/TCP,9443/TCP   90m
+kube-system            kube-dns                              ClusterIP      10.43.0.10      <none>           53/UDP,53/TCP,9153/TCP                             4d8h
+kube-system            metrics-server                        ClusterIP      10.43.180.213   <none>           443/TCP                                            4d8h
+```
