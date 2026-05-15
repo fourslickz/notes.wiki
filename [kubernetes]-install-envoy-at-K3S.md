@@ -96,6 +96,10 @@ spec:
           from: All
 ```
 ## kubectl apply -f gateway.yaml
+```
+gateway.gateway.networking.k8s.io/main-gateway unchanged
+```
+
 ## kubectl get gateway
 ```
 NAME           CLASS   ADDRESS          PROGRAMMED   AGE
