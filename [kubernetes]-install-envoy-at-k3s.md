@@ -66,5 +66,18 @@ traefik-crd	kube-system         	1       	2026-05-11 03:30:57.869441269 +0000 UT
 kubectl get pods -n envoy-gateway-system
 NAME                            READY   STATUS    RESTARTS   AGE
 envoy-gateway-c874c4f7b-2qf4x   1/1     Running   0          4m2s
-
+```
+## gatewayclass.yaml
+```
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: envoy
+spec:
+  controllerName: gateway.envoyproxy.io/gatewayclass-controller
+```
+## kubectl apply -f gatewayclass.yaml
+```
+gatewayclass.gateway.networking.k8s.io/envoy created
+[root@wishwash-gio setup-envoy]#
 ```
