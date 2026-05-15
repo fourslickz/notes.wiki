@@ -159,7 +159,11 @@ spec:
     - port: 80
       targetPort: 80
 ```
-kubectl apply -f nginx.yaml
+## kubectl apply -f nginx.yaml
+```
+deployment.apps/nginx created
+service/nginx created
+```
 
 ## kubectl get pods
 ```
