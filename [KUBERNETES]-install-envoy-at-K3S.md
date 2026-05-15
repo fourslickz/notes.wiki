@@ -65,6 +65,9 @@ traefik-crd	kube-system         	1       	2026-05-11 03:30:57.869441269 +0000 UT
 NAME                            READY   STATUS    RESTARTS   AGE
 envoy-gateway-c874c4f7b-2qf4x   1/1     Running   0          4m2s
 ```
+
+***
+
 ## nano gatewayclass.yaml
 ```
 apiVersion: gateway.networking.k8s.io/v1
@@ -78,6 +81,8 @@ spec:
 ```
 gatewayclass.gateway.networking.k8s.io/envoy created
 ```
+
+***
 
 ## nano gateway.yaml
 ```
@@ -105,6 +110,10 @@ gateway.gateway.networking.k8s.io/main-gateway created
 NAME           CLASS   ADDRESS          PROGRAMMED   AGE
 main-gateway   envoy   103.196.155.38   True         97s
 ```
+
+
+***
+
 ## kubectl get pods -A
 ```
 NAMESPACE              NAME                                                       READY   STATUS      RESTARTS   AGE
@@ -125,6 +134,8 @@ envoy-gateway-system   envoy-gateway                         ClusterIP      10.4
 kube-system            kube-dns                              ClusterIP      10.43.0.10      <none>           53/UDP,53/TCP,9153/TCP                             4d8h
 kube-system            metrics-server                        ClusterIP      10.43.180.213   <none>           443/TCP                                            4d8h
 ```
+
+***
 
 ## nano nginx.yaml
 ```
@@ -171,6 +182,8 @@ NAME                     READY   STATUS    RESTARTS   AGE
 nginx-7c5ddbdf54-qgztw   1/1     Running   0          17s
 ```
 
+***
+
 ## nano route.yaml
 ```
 apiVersion: gateway.networking.k8s.io/v1
@@ -193,6 +206,9 @@ spec:
 ```
 httproute.gateway.networking.k8s.io/nginx-route created
 ```
+
+***
+
 
 ## curl http://103.196.155.38
 ```
