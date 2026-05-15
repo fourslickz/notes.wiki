@@ -67,7 +67,7 @@ kubectl get pods -n envoy-gateway-system
 NAME                            READY   STATUS    RESTARTS   AGE
 envoy-gateway-c874c4f7b-2qf4x   1/1     Running   0          4m2s
 ```
-## gatewayclass.yaml
+## nano gatewayclass.yaml
 ```
 apiVersion: gateway.networking.k8s.io/v1
 kind: GatewayClass
@@ -81,3 +81,21 @@ spec:
 gatewayclass.gateway.networking.k8s.io/envoy created
 [root@wishwash-gio setup-envoy]#
 ```
+
+## nano gateway.yaml
+```
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: main-gateway
+spec:
+  gatewayClassName: envoy
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All
+```
+## kubectl apply -f gateway.yaml
