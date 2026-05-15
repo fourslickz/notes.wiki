@@ -54,3 +54,17 @@ To have a quickstart of Envoy Gateway, please refer to https://gateway.envoyprox
 
 To get more details, please visit https://gateway.envoyproxy.io and https://github.com/envoyproxy/gateway.
 ```
+
+```
+elm list -A
+NAME       	NAMESPACE           	REVISION	UPDATED                                	STATUS  	CHART                        	APP VERSION
+eg         	envoy-gateway-system	1       	2026-05-15 17:32:35.874412587 +0700 WIB	deployed	gateway-helm-v1.4.6          	v1.4.6
+traefik-crd	kube-system         	1       	2026-05-11 03:30:57.869441269 +0000 UTC	deployed	traefik-crd-27.0.201+up27.0.2	v2.11.10
+```
+
+```
+kubectl get pods -n envoy-gateway-system
+NAME                            READY   STATUS    RESTARTS   AGE
+envoy-gateway-c874c4f7b-2qf4x   1/1     Running   0          4m2s
+
+```
