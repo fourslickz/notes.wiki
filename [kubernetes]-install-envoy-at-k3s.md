@@ -99,3 +99,19 @@ spec:
           from: All
 ```
 ## kubectl apply -f gateway.yaml
+## kubectl get gateway
+```
+NAME           CLASS   ADDRESS          PROGRAMMED   AGE
+main-gateway   envoy   103.196.155.38   True         97s
+```
+## kubectl get pods -A
+```
+NAMESPACE              NAME                                                       READY   STATUS      RESTARTS   AGE
+envoy-gateway-system   envoy-default-main-gateway-0c7e158b-7cc6f89898-bbht9       2/2     Running     0          2m46s
+envoy-gateway-system   envoy-gateway-585c654bbc-zgcc8                             1/1     Running     0          14m
+kube-system            coredns-559656f558-2vt78                                   1/1     Running     0          4d8h
+kube-system            helm-install-traefik-crd-dknd7                             0/1     Completed   0          4d8h
+kube-system            local-path-provisioner-7677785564-k8ml9                    1/1     Running     0          4d8h
+kube-system            metrics-server-7cbbc464f4-ptmvk                            1/1     Running     0          4d8h
+kube-system            svclb-envoy-default-main-gateway-0c7e158b-61ffc339-hdsdj   1/1     Running     0          2m46s
+```
