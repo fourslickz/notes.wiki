@@ -26,6 +26,12 @@ curl -sfL https://get.k3s.io | sh -s - \
   --disable servicelb
 ```
 
+## Verifikasi
+
+```bash
+kubectl get nodes
+```
+
 ---
 
 # 2. Setup kubectl
@@ -85,6 +91,14 @@ kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/downloa
 kubectl get crd | grep gateway
 ```
 
+Harus muncul:
+
+```text
+gatewayclasses.gateway.networking.k8s.io
+gateways.gateway.networking.k8s.io
+httproutes.gateway.networking.k8s.io
+```
+
 ---
 
 # 5. Install Envoy Gateway
@@ -104,7 +118,31 @@ kubectl get pods -n envoy-gateway-system
 
 ---
 
-# 6. Buat GatewayClass
+# 6. Restart Envoy Gateway
+
+Dilakukan karena Gateway API CRD baru saja diinstall dan Envoy Gateway perlu melakukan reconcile ulang.
+
+## Restart Deployment
+
+```bash
+kubectl rollout restart deployment envoy-gateway -n envoy-gateway-system
+```
+
+## Monitor Pod
+
+```bash
+kubectl get pods -n envoy-gateway-system -w
+```
+
+Tunggu sampai status:
+
+```text
+1/1 Running
+```
+
+---
+
+# 7. Buat GatewayClass
 
 ## gatewayclass.yaml
 
@@ -138,7 +176,7 @@ envoy   gateway.envoyproxy.io/gatewayclass-controller   True
 
 ---
 
-# 7. Buat Gateway
+# 8. Buat Gateway
 
 ## gateway.yaml
 
@@ -172,13 +210,13 @@ kubectl get gateway
 
 ---
 
-# 8. Cek Envoy Service
+# 9. Cek Envoy Service
 
 ```bash
 kubectl get svc -A
 ```
 
-Contoh:
+Contoh hasil:
 
 ```text
 envoy-default-main-gateway-xxxxx   LoadBalancer   103.196.155.38
@@ -186,7 +224,7 @@ envoy-default-main-gateway-xxxxx   LoadBalancer   103.196.155.38
 
 ---
 
-# 9. Deploy Sample App
+# 10. Deploy Sample App
 
 ## nginx.yaml
 
@@ -229,9 +267,16 @@ spec:
 kubectl apply -f nginx.yaml
 ```
 
+## Verifikasi
+
+```bash
+kubectl get pods
+kubectl get svc
+```
+
 ---
 
-# 10. Buat HTTPRoute
+# 11. Buat HTTPRoute
 
 ## route.yaml
 
@@ -259,9 +304,17 @@ spec:
 kubectl apply -f route.yaml
 ```
 
+## Verifikasi
+
+```bash
+kubectl get httproute
+```
+
 ---
 
-# 11. Testing
+# 12. Testing
+
+## Test HTTP
 
 ```bash
 curl http://IP-ENVOY
@@ -299,6 +352,12 @@ kubectl get svc -A
 
 ```bash
 kubectl get gateway
+```
+
+## GatewayClass
+
+```bash
+kubectl get gatewayclass
 ```
 
 ## HTTPRoute
