@@ -79,7 +79,6 @@ spec:
 ## kubectl apply -f gatewayclass.yaml
 ```
 gatewayclass.gateway.networking.k8s.io/envoy created
-[root@wishwash-gio setup-envoy]#
 ```
 
 ## nano gateway.yaml
@@ -124,3 +123,101 @@ envoy-gateway-system   envoy-gateway                         ClusterIP      10.4
 kube-system            kube-dns                              ClusterIP      10.43.0.10      <none>           53/UDP,53/TCP,9153/TCP                             4d8h
 kube-system            metrics-server                        ClusterIP      10.43.180.213   <none>           443/TCP                                            4d8h
 ```
+
+## nano nginx.yaml
+```
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx
+spec:
+  selector:
+    app: nginx
+  ports:
+    - port: 80
+      targetPort: 80
+```
+kubectl apply -f nginx.yaml
+
+## kubectl get pods
+```
+NAME                     READY   STATUS    RESTARTS   AGE
+nginx-7c5ddbdf54-qgztw   1/1     Running   0          17s
+```
+
+## nano route.yaml
+```
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: nginx-route
+spec:
+  parentRefs:
+    - name: main-gateway
+  rules:
+    - matches:
+	- path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: nginx
+          port: 80
+```
+## kubectl apply -f route.yaml
+```
+httproute.gateway.networking.k8s.io/nginx-route created
+```
+
+## curl http://103.196.155.38
+```
+<!DOCTYPE html>
+<html>
+<head>
+<title>Welcome to nginx!</title>
+<style>
+html { color-scheme: light dark; }
+body { width: 35em; margin: 0 auto;
+font-family: Tahoma, Verdana, Arial, sans-serif; }
+</style>
+</head>
+<body>
+<h1>Welcome to nginx!</h1>
+<p>If you see this page, nginx is successfully installed and working.
+Further configuration is required for the web server, reverse proxy,
+API gateway, load balancer, content cache, or other features.</p>
+
+<p>For online documentation and support please refer to
+<a href="https://nginx.org/">nginx.org</a>.<br/>
+To engage with the community please visit
+<a href="https://community.nginx.org/">community.nginx.org</a>.<br/>
+For enterprise grade support, professional services, additional
+security features and capabilities please refer to
+<a href="https://f5.com/nginx">f5.com/nginx</a>.</p>
+
+<p><em>Thank you for using nginx.</em></p>
+</body>
+</html>
+```
+
+
+
