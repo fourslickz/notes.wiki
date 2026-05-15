@@ -97,7 +97,7 @@ spec:
 ```
 ## kubectl apply -f gateway.yaml
 ```
-gateway.gateway.networking.k8s.io/main-gateway unchanged
+gateway.gateway.networking.k8s.io/main-gateway created
 ```
 
 ## kubectl get gateway
