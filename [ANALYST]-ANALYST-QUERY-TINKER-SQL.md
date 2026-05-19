@@ -51,13 +51,21 @@ ORDER BY tanggal ASC;
 
 ## QUERY GROWTH USER BETWEEN DATE
 ```
-$data = Profile::raw(function ($collection) {
+$startDate = new \MongoDB\BSON\UTCDateTime(
+    strtotime(date('Y-m-01 00:00:00')) * 1000
+);
+
+$endDate = new \MongoDB\BSON\UTCDateTime(
+    strtotime(date('Y-m-t 23:59:59')) * 1000
+);
+
+$data = Profile::raw(function ($collection) use ($startDate, $endDate) {
     return $collection->aggregate([
         [
             '$match' => [
                 'created_at' => [
-                    '$gte' => new \MongoDB\BSON\UTCDateTime(strtotime('2026-02-01 00:00:00 UTC') * 1000),
-                    '$lt'  => new \MongoDB\BSON\UTCDateTime(strtotime('2026-02-13 00:00:00 UTC') * 1000),
+                    '$gte' => $startDate,
+                    '$lt'  => $endDate,
                 ]
             ]
         ],
