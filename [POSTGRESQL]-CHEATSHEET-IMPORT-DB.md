@@ -1,6 +1,6 @@
 ```
 CREATE DATABASE pramuka_gamification_db_prod;
-CREATE USER pramuka_gamification_user WITH ENCRYPTED PASSWORD 'NewSandbox2026#';
+CREATE USER pramuka_gamification_user WITH ENCRYPTED PASSWORD 'XXXXXXXX';
 GRANT CONNECT ON DATABASE pramuka_gamification_db_prod TO pramuka_gamification_user;
 \c pramuka_gamification_db_prod
 CREATE SCHEMA pramuka_gamification_db_prod AUTHORIZATION pramuka_gamification_user;
