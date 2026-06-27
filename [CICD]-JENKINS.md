@@ -67,7 +67,14 @@ cat /var/jenkins_home/.ssh/id_ed25519
 * ID: github-ssh
 * Description: GitHub SSH Jenkins
 
-# 3. Webhook
+# 3. Tambahkan Github Token ke Jenkins Credentials
+Manage Jenkins → Credentials → Global → Add Credentials
+* Username: your-github-username
+* Password: fine Grained Token (commit statuses, contents, metadata, pull request, webhooks)
+* ID: github-token
+* Description: GitHub PAT Jenkins
+
+# 4. Webhook
 setup GitHub Webhook → Jenkins
 * Di GitHub Repo
 * Settings → Webhooks → Add webhook
@@ -75,7 +82,7 @@ setup GitHub Webhook → Jenkins
 ```
 https://jenkins.domainkamu.com/github-webhook/
 ```
-# 4. Tambahkan plugin ssh agent pada jenkins
+# 5. Tambahkan plugin ssh agent pada jenkins
 Manage Jenkins
 * Plugins
 * Available plugins
