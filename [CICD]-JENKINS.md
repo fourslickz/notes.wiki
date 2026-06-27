@@ -1,3 +1,37 @@
+# DOCKER
+## docker-compose.yml
+```
+version: "3.9"
+
+services:
+  jenkins:
+    image: jenkins/jenkins:lts
+    container_name: jenkins
+    restart: unless-stopped
+
+    ports:
+      - "8080:8080"
+      - "50000:50000" # komunikasi Jenkins agent
+
+    volumes:
+      - /opt/docker/jenkins/jenkins_home:/var/jenkins_home
+
+    environment:
+      - TZ=Asia/Jakarta
+
+    user: "1000:1000" # hindari permission issue
+
+    networks:
+      - jenkins-net
+
+networks:
+  jenkins-net:
+    driver: bridge
+
+```
+
+***
+
 # 1. Generate SSH Key DI SERVER JENKINS
 ## Jika Jenkins container
 ```
