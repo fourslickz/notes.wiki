@@ -69,7 +69,7 @@ cat /var/jenkins_home/.ssh/id_ed25519
 
 # 3. Tambahkan Github Token ke Jenkins Credentials
 Manage Jenkins → Credentials → Global → Add Credentials
-* Kind: **Username with Password**
+* Kind: **Username with password**
 * Username: your-github-username
 * Password: fine Grained Token (commit statuses, contents, metadata, pull request, webhooks)
 * ID: github-token
