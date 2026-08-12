@@ -49,6 +49,16 @@ GROUP BY DATE(created_at)
 ORDER BY tanggal ASC;
 ```
 
+```
+SELECT 
+    DATE_FORMAT(created_at, '%Y-%m') AS bulan,
+    COUNT(DISTINCT firebaseUID) AS total_unique_firebaseUID
+FROM log_user_login
+WHERE firebaseUID IS NOT NULL
+  AND created_at >= DATE_FORMAT(NOW(), '%Y-01-01')
+GROUP BY DATE_FORMAT(created_at, '%Y-%m')
+ORDER BY bulan ASC;
+```
 ## QUERY GROWTH USER BETWEEN DATE
 ```
 $startDate = new \MongoDB\BSON\UTCDateTime(
