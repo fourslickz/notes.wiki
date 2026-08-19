@@ -165,3 +165,18 @@ ALTER DEFAULT PRIVILEGES FOR ROLE ayomuslim_ideas_user IN SCHEMA ayomuslim_ideas
 
 SELECT grantee, table_schema, table_name, privilege_type FROM information_schema.role_table_grants WHERE grantee = 'putra';
 ```
+
+***
+## GENERATE
+```
+CREATE USER xtc_admin WITH PASSWORD '12345678';
+
+CREATE DATABASE xtc_db OWNER xtc_admin;
+
+\c xtc_db
+
+GRANT ALL PRIVILEGES ON DATABASE xtc_db TO xtc_admin;
+GRANT ALL ON SCHEMA public TO xtc_admin;
+
+ALTER SCHEMA public OWNER TO xtc_admin;
+```
