@@ -25,7 +25,14 @@ ORDER BY tanggal DESC;
 ```
 SELECT COUNT(DISTINCT firebaseUID) AS total_unique_firebaseUID FROM log_user_login WHERE firebaseUID IS NOT NULL   AND created_at >= DATE_SUB(NOW(), INTERVAL 1 MONTH);
 ```
-
+## LAST 30 DAYS
+```
+SELECT 
+    COUNT(DISTINCT firebaseUID) AS total_unique_firebaseUID
+FROM log_user_login
+WHERE firebaseUID IS NOT NULL
+  AND created_at >= CURDATE() - INTERVAL 30 DAY;
+```
 ## LAST WEEK
 ```
 SELECT 
