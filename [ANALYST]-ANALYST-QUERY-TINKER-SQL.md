@@ -426,3 +426,32 @@ WHERE p.is_member = 1
 
 ORDER BY o.payment_date DESC;
 ```
+
+## RATA RATA JUMLAH TWEET 7 HARI TERAKHIR
+```
+db.tweet.aggregate([
+  {
+    $match: {
+      createdAt: {
+        $gte: new Date(new Date().setDate(new Date().getDate() - 6)),
+        $lt: new Date(new Date().setDate(new Date().getDate() + 1))
+      }
+    }
+  },
+  {
+    $group: {
+      _id: {
+        $dateToString: {
+          format: "%Y-%m-%d",
+          date: "$createdAt",
+          timezone: "Asia/Jakarta"
+        }
+      },
+      total: { $sum: 1 }
+    }
+  },
+  {
+    $sort: { _id: 1 }
+  }
+]);
+```
