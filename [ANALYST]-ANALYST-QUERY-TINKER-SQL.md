@@ -384,3 +384,45 @@ $data = Profile::raw(function ($collection) use ($startDate, $endDate, $kwarda, 
     ]);
 })->toJson();
 ```
+## JJID
+```
+SELECT
+    p.id,
+    p.anggota_id,
+    p.jj_id,
+    p.jj_id_custom,
+    p.nama_lengkap,
+    p.nta,
+    p.email,
+    p.no_telp,
+    p.gudep_id,
+    p.is_member,
+    p.expired_date,
+    p.created_at,
+
+    s.id AS sekolah_id,
+    s.name AS sekolah_name,
+
+    o.id AS order_id_db,
+    o.order_id,
+    o.amount,
+    o.payment_date,
+    o.status AS payment_status
+
+FROM tm_jj_peserta p
+
+LEFT JOIN tm_data_sekolah s
+    ON s.id = p.gudep_id
+
+LEFT JOIN tt_jj_orders o
+    ON o.peserta_id = p.id
+   AND o.status = 'settlement'
+
+WHERE p.is_member = 1
+  AND p.jj_id_custom IS NOT NULL
+  AND p.deleted_at IS NULL
+  AND o.payment_date >= '2026-01-01 00:00:00'
+  AND o.payment_date <  '2027-01-01 00:00:00'
+
+ORDER BY o.payment_date DESC;
+```
