@@ -407,6 +407,7 @@ SELECT
     o.order_id,
     o.amount,
     o.payment_date,
+    o.details,
     o.status AS payment_status
 
 FROM tm_jj_peserta p
