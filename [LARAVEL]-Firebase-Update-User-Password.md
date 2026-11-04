@@ -18,3 +18,16 @@ $tokenIds = Modules\DynamicToken\Entities\SocmedUser::where('firebaseUID','MnhVh
 DB::table('oauth_refresh_tokens')->whereIn('access_token_id', $tokenIds)->delete();
 $user->tokens()->update(['revoked' => true]);
 ```
+
+## CREATE SPECIAL UID
+```
+$auth = app('Kreait\Firebase\Contract\Auth');
+
+$user = $auth->createUser([
+    'uid' => '123456789',
+    'email' => 'user@example.com',
+    'password' => 'Password123!',
+    'displayName' => 'John Doe',
+    'emailVerified' => true,
+]);
+```
