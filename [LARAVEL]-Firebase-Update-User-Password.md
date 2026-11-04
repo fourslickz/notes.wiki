@@ -21,7 +21,7 @@ $user->tokens()->update(['revoked' => true]);
 
 ## CREATE SPECIAL UID
 ```
-$auth = app('Kreait\Firebase\Contract\Auth');
+$auth = app('firebase.auth');
 
 $user = $auth->createUser([
     'uid' => '123456789',
