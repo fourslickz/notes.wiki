@@ -456,3 +456,28 @@ db.tweet.aggregate([
   }
 ]);
 ```
+
+## XTC MEMBER UNPAID
+```
+SELECT 
+    ma.id,
+    ma.full_name AS nama,
+    ma.email,
+    ma.phone AS no_hp,
+    COALESCE(pt.status::text, 'UNPAID') AS status_payment,
+    ma.registration_number AS no_registrasi,
+    pt.order_id,
+    pt.amount AS nominal,
+    ma.created_at AS tanggal_daftar
+FROM membership_applications ma
+LEFT JOIN payment_transactions pt ON pt.application_id = ma.id
+WHERE 
+    (pt.status IS NULL OR pt.status != 'PAID')
+    AND ma.status != 'VERIFIED'
+    AND ma.email NOT LIKE 'deleted_%'
+    AND ma.registration_number NOT LIKE 'DELETED-%'
+    AND ma.nik NOT LIKE 'deleted_%'
+    AND ma.user_id IS NOT NULL
+    AND ma.created_at >= '2026-10-17 00:00:00'
+ORDER BY ma.created_at DESC;
+```
